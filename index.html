@@ -1024,7 +1024,8 @@ if (window.TAZKAR_SITE) {
   });
   TAZKAR_SITE.staff().then(s => { if (s) { $('loginLink').hidden = true; $('aOut').hidden = false; if (s.pending) toast('حسابك بانتظار موافقة المدير'); } });
   $('aOut').onclick = async () => { await TAZKAR_SITE.signOut(); location.hash = ''; location.reload(); };
-  if (location.hash === '#login') $('loginLink').click();
+  const hashLogin = () => { if (location.hash === '#login' && !lg.open) { $('lgErr').hidden = true; lg.showModal(); } };
+  addEventListener('hashchange', hashLogin); hashLogin();
 }
 
 // header: shrink on scroll, mobile menu, active section
