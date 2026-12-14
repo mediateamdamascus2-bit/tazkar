@@ -477,7 +477,7 @@ const waLink = t => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 
-const CATS = [['all','الكل'],['mosaic','صدف وموزاييك'],['brass','نحاسيات'],['textile','بروكار وتطريز'],['pens','أقلام فاخرة'],['perfume','عطور الشام'],['shields','دروع تكريمية'],['patches','شارات العضد']];
+const CATS = [['all','الكل'],['mosaic','صدف وموزاييك'],['brass','نحاسيات'],['textile','بروكار وتطريز'],['pens','أقلام فاخرة'],['perfume','عطور الشام'],['shields','دروع تكريمية'],['patches','شارات العضد'],['box','صناديق المناسبات']];
 const CRAFTS = [['inlay','تطعيم الصدف','قطع صدف صغيرة تُرصّ في خشب الجوز، قطعةً قطعة.'],['brass','الحفر على النحاس','نقش بالإزميل والمطرقة يبقى لمعانه سنوات.'],['brocade','البروكار الدمشقي','حرير يُنسج على النول بخيوط الذهب.'],['embroidery','التطريز الأغباني','غرزة بعد غرزة، حتى تكتمل الزهرة.']];
 const SAMPLE = [
  {id:1,c:'mosaic',n:'صندوق موزاييك دمشقي',d:'خشب جوز مطعّم بالصدف، 22×15 سم، مبطّن بالمخمل.',p:85,img:'box.jpg'},
@@ -536,7 +536,7 @@ $('craftList').innerHTML = CRAFTS.map(([img, t, d]) => `<article class="craft"><
 
 let cat = 'all';
 const renderChips = () => $('chips').innerHTML = CATS.map(([k, t]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('');
-const renderGrid = () => $('grid').innerHTML = P.filter(x => cat === 'all' || x.c === cat).map(x => `
+const renderGrid = () => $('grid').innerHTML = (cat === 'box' ? BOXL : P.filter(x => cat === 'all' || x.c === cat)).map(x => `
   <article class="card"><div class="pic">${pic(x)}</div><div class="body">
     <span class="tag">${(CATS.find(c => c[0] === x.c) || ['', ''])[1]}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
     <div class="row"><span class="price">${money(x.p, x.unit)}</span><button class="btn olive add" type="button" data-add="${x.id}">أضف للطلب</button></div>
@@ -658,7 +658,7 @@ $('openCart').addEventListener('click', () => openBot(false));
 // ---- shared data: live catalog + team dashboard ----
 const OST = [['new','جديد'],['confirmed','مؤكد'],['making','قيد التجهيز'],['ready','جاهز للتسليم'],['delivered','تم التسليم'],['cancelled','ملغى']];
 const CST = [['quote','طلب سعر'],['design','مسودة تصميم'],['approval','بانتظار الموافقة'],['sample','عيّنة'],['making','تنفيذ'],['done','تم التسليم'],['lost','لم يتم']];
-const PCATS = [...CATS.filter(c => c[0] !== 'all'), ['box','صناديق المناسبات']];
+const PCATS = CATS.filter(c => c[0] !== 'all');
 const IMGS = [['','رسم ذهبي (بدون صورة)'],['box.jpg','صندوق الصدف'],['inlay.jpg','تطعيم الصدف'],['brass.jpg','النحاس المحفور'],['brocade.jpg','البروكار'],['embroidery.jpg','التطريز'],['bag.jpg','علبة وكيس تَذكار']];
 const usd = n => '$' + (Math.round((+n || 0) * 100) / 100).toLocaleString('en');
 const lbl = (list, k) => (list.find(x => x[0] === k) || [k, k])[1];
