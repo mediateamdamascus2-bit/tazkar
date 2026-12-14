@@ -40,10 +40,6 @@ img{display:block}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.ribbon{background:var(--olive);color:#e9e1cf;font-size:13px;padding-block:7px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);text-align:center}
-.ribbon .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px}
-.ribbon span{display:inline-flex;align-items:center;gap:8px}
-.ribbon span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);margin-inline-end:14px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));transition:padding .25s ease,box-shadow .25s ease}
 header::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 70%,transparent) 18%,color-mix(in srgb,var(--gold) 70%,transparent) 82%,transparent)}
 header.scrolled{padding-block:8px;box-shadow:0 8px 24px rgba(28,24,18,.08)}
@@ -58,12 +54,16 @@ header .wrap nav a::after{content:"";position:absolute;inset-inline:0;bottom:-2p
 header .wrap nav a:hover,header .wrap nav a.on{color:var(--ink)}
 header .wrap nav a:hover::after,header .wrap nav a.on::after{transform:scaleX(1)}
 .acts-h{display:flex;align-items:center;gap:10px}
-.iconbtn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
-.iconbtn:hover{border-color:var(--gold)}
-.iconbtn svg{width:21px;height:21px}
-.iconbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.cartbtn b{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--gold);color:#1C1812;border-radius:999px;min-width:21px;height:21px;font-size:12px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
-.header-wa{gap:8px;padding:0 18px}
+.iconbtn{position:relative;width:52px;height:52px;border:0;padding:0;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpolygon%20points='24.0,1.0%2031.0,7.2%2040.3,7.7%2040.8,17.0%2047.0,24.0%2040.8,31.0%2040.3,40.3%2031.0,40.8%2024.0,47.0%2017.0,40.8%207.7,40.3%207.2,31.0%201.0,24.0%207.2,17.0%207.7,7.7%2017.0,7.2'%20fill='%23303D30'%20stroke='%23BC8C39'%20stroke-width='1.4'%20stroke-linejoin='round'/%3E%3Cpolygon%20points='24.0,1.0%2031.0,7.2%2040.3,7.7%2040.8,17.0%2047.0,24.0%2040.8,31.0%2040.3,40.3%2031.0,40.8%2024.0,47.0%2017.0,40.8%207.7,40.3%207.2,31.0%201.0,24.0%207.2,17.0%207.7,7.7%2017.0,7.2'%20fill='none'%20stroke='%23BC8C39'%20stroke-width='.6'%20stroke-opacity='.55'%20transform='translate(24%2024)%20scale(.8)%20translate(-24%20-24)'/%3E%3C/svg%3E") center/contain no-repeat;color:#E6C27A;display:grid;place-items:center;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.4,.5,1),filter .3s}
+.iconbtn:hover{transform:rotate(22.5deg);filter:drop-shadow(0 4px 10px rgba(188,140,57,.35))}
+.iconbtn:hover svg{transform:rotate(-22.5deg)}
+.iconbtn svg{width:22px;height:22px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.iconbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:50%}
+.cartbtn b{position:absolute;top:-2px;inset-inline-start:-2px;background:var(--gold);color:#1C1812;border-radius:999px;min-width:21px;height:21px;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg);transition:transform .5s}
+.cartbtn:hover b{transform:rotate(-22.5deg)}
+@media(prefers-reduced-motion:reduce){.iconbtn,.iconbtn svg{transition:none}.iconbtn:hover,.iconbtn:hover svg,.cartbtn:hover b{transform:none}}
+.header-wa{gap:10px;padding:0 8px 0 20px;min-height:48px}
+.header-wa i{width:34px;height:34px;border-radius:50%;background:var(--olive);color:#E6C27A;display:grid;place-items:center}
 .header-wa svg{width:18px;height:18px}
 .menubtn{display:none}
 .mnav{display:block;margin-top:12px;border-top:1px solid var(--line)}
@@ -204,7 +204,7 @@ dialog .x{position:absolute;top:6px;inset-inline-start:6px;color:#fff;z-index:2}
 .bf button{min-height:44px;padding:0 16px}
 @media(max-width:600px){.botbtn .hint{display:none}.bot{inset-inline:12px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}}
 @media(max-width:980px){header .wrap nav{display:none}.menubtn{display:grid}header .wrap{grid-template-columns:auto minmax(0,1fr) auto}.crafts{grid-template-columns:repeat(2,minmax(0,1fr))}.corp .wrap,.story,.boxes{grid-template-columns:minmax(0,1fr)}.boxes>img{max-height:340px;min-height:0}}
-@media(max-width:700px){.promise .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.faq,.services{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;display:block}.hero .poster{display:none}.hero video{position:relative;height:auto;aspect-ratio:16/10}.hero::after{display:none}.hero .in{background:#1d241d;padding-top:22px}.hero img.mark{display:none}.logo img{height:34px}.header-wa{display:none}.ribbon span:nth-child(n+2){display:none}.ribbon span::before{display:none}}
+@media(max-width:700px){.promise .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.faq,.services{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;display:block}.hero .poster{display:none}.hero video{position:relative;height:auto;aspect-ratio:16/10}.hero::after{display:none}.hero .in{background:#1d241d;padding-top:22px}.hero img.mark{display:none}.logo img{height:34px}.header-wa{display:none}}
 @media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.crafts{gap:12px}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .d{display:none}:root:not([data-theme=light]) .logo .l{display:block}}
 :root[data-theme=dark] .logo .d{display:none}:root[data-theme=dark] .logo .l{display:block}
@@ -297,15 +297,14 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
 
 
 <div dir="rtl" lang="ar">
-<div class="ribbon"><div class="wrap"><span>تغليف تَذكار وبطاقة إهداء بخط اليد مع كل هدية</span><span>حفر الأسماء والإهداءات</span><span>توصيل داخل دمشق</span></div></div>
 <header id="hdr"><div class="wrap">
   <a class="logo" href="#top" aria-label="تذكار"><img class="d" src="a/logo-dark.png" alt="تَذكار"><img class="l" src="a/logo-light.png" alt="تَذكار"></a>
   <nav aria-label="الأقسام"><a href="#catalog">الهدايا</a><a href="#crafts">الحرف اليدوية</a><a href="#boxes">صناديق المناسبات</a><a href="#corporate">المؤسسات والدروع</a><a href="#contact">تواصل</a></nav>
   <div class="acts-h">
     <button class="btn ghost teambtn" id="teamBtn" type="button" hidden>لوحة الفريق</button>
-    <button class="iconbtn cartbtn" id="openCart" type="button" aria-label="قائمة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b id="count" hidden>0</b></button>
-    <a class="btn gold header-wa" id="waTop" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z"/></svg>واتساب</a>
-    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <button class="iconbtn cartbtn" id="openCart" type="button" aria-label="قائمة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.2"/><path d="M3 7.5h18V10H3z"/><path d="M12 7.5V20"/><path d="M12 7.5C10.5 4 7 4 7.2 6.2 7.4 7.6 10 7.5 12 7.5zM12 7.5c1.5-3.5 5-3.5 4.8-1.3-.2 1.4-2.8 1.3-4.8 1.3z"/></svg><b id="count" hidden>0</b></button>
+    <a class="btn gold header-wa" id="waTop" href="#"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z"/></svg></i>واتساب</a>
+    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M7 12h10M9 16h6"/></svg></button>
   </div>
 </div>
 <nav class="mnav" id="mnav" hidden aria-label="القائمة"><a href="#catalog">الهدايا</a><a href="#crafts">الحرف اليدوية</a><a href="#boxes">صناديق المناسبات</a><a href="#corporate">المؤسسات والدروع</a><a href="#contact">تواصل</a></nav>
