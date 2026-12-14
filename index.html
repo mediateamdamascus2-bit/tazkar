@@ -384,7 +384,7 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
 <footer class="band" id="contact"><div class="wrap">
   <div><img src="a/logo-light.png" alt="تَذكار"><p style="margin-top:12px">هدايا دمشقية. هديّةُ اليوم، وذكرى في كلّ يوم.</p></div>
   <div><h3>تواصل</h3><ul><li>واتساب: <span dir="ltr" id="waText">+963 900 000 000</span></li><li>البريد: <a href="mailto:tazkar.gifts@gmail.com" dir="ltr">tazkar.gifts@gmail.com</a></li><li>دمشق، سوريا</li><li>يومياً من 10 صباحاً حتى 8 مساءً</li></ul></div>
-  <div><h3>تصفّح</h3><ul><li><a href="#catalog">المجموعات</a></li><li><a href="#boxes">صناديق المناسبات</a></li><li><a href="#corporate">المؤسسات والدروع</a></li><li><a href="#" data-bot-open>اسأل مساعد تَذكار</a></li><li id="teamLink" hidden><a href="#team">لوحة الفريق</a></li></ul></div>
+  <div><h3>تصفّح</h3><ul><li><a href="#catalog">المجموعات</a></li><li><a href="#boxes">صناديق المناسبات</a></li><li><a href="#corporate">المؤسسات والدروع</a></li><li><a href="#" data-bot-open>اسأل مساعد تَذكار</a></li><li id="teamLink" hidden><a href="#team">لوحة الفريق</a></li><li id="loginLink" hidden><a href="#login">دخول الفريق</a></li></ul></div>
   <p class="sample">رقم التواصل والعنوان والأسعار نموذجية إلى حين اعتماد البيانات الفعلية.</p>
 </div></footer>
 
@@ -407,7 +407,7 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
 
 <section class="adm" id="adm" hidden aria-label="لوحة فريق تَذكار">
   <div class="ah">
-    <div class="r1"><img src="a/logo-light.png" alt="تَذكار"><h2>لوحة الفريق</h2><span class="role" id="aRole"></span><button class="btn ghost back" type="button" id="aBack">العودة إلى الموقع</button></div>
+    <div class="r1"><img src="a/logo-light.png" alt="تَذكار"><h2>لوحة الفريق</h2><span class="role" id="aRole"></span><button class="btn ghost back" type="button" id="aBack">العودة إلى الموقع</button><button class="btn ghost back" type="button" id="aOut" hidden style="margin-inline-start:0">خروج</button></div>
     <div class="tabs" role="tablist" id="aTabs">
       <button type="button" role="tab" data-t="orders" aria-selected="true">الطلبات</button>
       <button type="button" role="tab" data-t="corp" aria-selected="false">طلبات المؤسسات</button>
@@ -425,7 +425,7 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
   <div class="hd"><h3 id="oTitle">طلب جديد</h3><button class="x" type="button" data-dclose aria-label="إغلاق">×</button></div>
   <div class="paste" id="oPaste"><label for="oMsg">الصق رسالة الطلب كما وصلت على واتساب<textarea id="oMsg" placeholder="مرحباً تَذكار،&#10;أرغب بطلب:&#10;• 2 × صندوق موزاييك دمشقي ($170)…"></textarea></label><button class="btn ghost mini" type="button" id="oParse">املأ الحقول من الرسالة</button></div>
   <div class="two"><label for="oName">اسم العميل<input id="oName" required></label><label for="oPhone">الهاتف<input id="oPhone" inputmode="tel" dir="ltr"></label></div>
-  <div class="three"><label for="oStatus">الحالة<select id="oStatus"></select></label><label for="oChan">المصدر<select id="oChan"><option>واتساب</option><option>هاتف</option><option>المحل</option><option>إنستغرام</option></select></label><label for="oDue">موعد التسليم<input id="oDue" type="date"></label></div>
+  <div class="three"><label for="oStatus">الحالة<select id="oStatus"></select></label><label for="oChan">المصدر<select id="oChan"><option>الموقع</option><option>واتساب</option><option>هاتف</option><option>المحل</option><option>إنستغرام</option></select></label><label for="oDue">موعد التسليم<input id="oDue" type="date"></label></div>
   <label for="oItems">الأصناف (سطر لكل صنف: الكمية × الاسم ($المبلغ))<textarea id="oItems" placeholder="2 × قلم فاخر محفور ($70)"></textarea></label>
   <div class="two"><label for="oTotal">المجموع ($)<input id="oTotal" type="number" min="0" step="0.5" inputmode="decimal"></label><label for="oPaid">المدفوع ($)<input id="oPaid" type="number" min="0" step="0.5" inputmode="decimal"></label></div>
   <label for="oGift">نص الإهداء<textarea id="oGift"></textarea></label>
@@ -454,6 +454,13 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
   <div class="two"><label for="pOrder">الترتيب في الكتالوج<input id="pOrder" type="number" step="1" inputmode="numeric"></label><label class="sw" style="align-self:end;min-height:46px"><input type="checkbox" id="pActive" checked> ظاهر في الموقع</label></div>
   <p class="err" id="pErr" hidden></p>
   <div class="acts"><button class="btn olive" type="submit">حفظ</button><button class="btn del" type="button" id="pDel" hidden>حذف</button></div>
+</form></dialog>
+<dialog class="ed" id="loginDlg"><form id="lgForm" method="dialog">
+  <div class="hd"><h3>دخول فريق تَذكار</h3><button class="x" type="button" data-dclose aria-label="إغلاق">×</button></div>
+  <label for="lgMail">البريد<input id="lgMail" type="email" autocomplete="username" dir="ltr" required></label>
+  <label for="lgPass">كلمة المرور<input id="lgPass" type="password" autocomplete="current-password" dir="ltr" required></label>
+  <p class="err" id="lgErr" hidden></p>
+  <div class="acts"><button class="btn olive" type="submit" id="lgBtn">دخول</button></div>
 </form></dialog>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -517,7 +524,7 @@ const ART = {
  patch:`<path d="M100 22l42 16v40c0 26-20 42-42 50-22-8-42-24-42-50V38z" fill="${O}" stroke="${G}" stroke-width="5"/><path d="M100 30l34 13v35c0 21-16 34-34 41-18-7-34-20-34-41V43z" fill="none" stroke="#e8dcc1" stroke-width="1.5" stroke-dasharray="3 3"/><image href="a/jasmine.png" x="82" y="56" width="36" height="34"/>`,
  badge:`<circle cx="100" cy="74" r="44" fill="${G}"/><circle cx="100" cy="74" r="36" fill="${O}"/><path d="M100 46l8 18 20 2-15 13 5 19-18-10-18 10 5-19-15-13 20-2z" fill="${G}"/>`
 };
-const imgSrc = it => it.asset ? '/_blob/' + encodeURIComponent(it.asset) : it.img ? 'a/' + encodeURIComponent(it.img) : it.c === 'box' ? 'a/bag.jpg' : '';
+const imgSrc = it => it.asset ? (/^https:\/\//.test(it.asset) ? it.asset : '/_blob/' + encodeURIComponent(it.asset)) : it.img ? 'a/' + encodeURIComponent(it.img) : it.c === 'box' ? 'a/bag.jpg' : '';
 const pic = it => imgSrc(it) ? `<img src="${imgSrc(it)}" alt="${esc(it.n)}" loading="lazy">`
   : `<svg viewBox="0 0 200 150" role="img" aria-label="${esc(it.n)}"><rect width="200" height="150" fill="var(--sage)"/><circle cx="100" cy="75" r="62" fill="color-mix(in srgb,var(--bg) 55%,transparent)"/>${ART[it.art]||'<image href="a/jasmine.png" x="76" y="52" width="48" height="46"/>'}</svg>`;
 const money = (p, unit) => `$${p}${unit ? ` <small>${unit}</small>` : ''}`;
@@ -791,10 +798,21 @@ function renderAdm() {
     pane.innerHTML = `<div class="set">
       <section><h3>رقم واتساب للطلبات</h3><p>تصل إليه رسائل الطلب وعروض الأسعار من الموقع. اكتبه بالصيغة الدولية، مثل 9639XXXXXXXX.</p>
         <div class="row"><input id="sWa" dir="ltr" inputmode="tel" value="${esc(WA_NUMBER)}" aria-label="رقم واتساب"><button class="btn olive mini" type="button" id="sWaSave">حفظ</button></div></section>
-      <section><h3>من يدخل اللوحة؟</h3><p>تُدار الصلاحيات من زر المشاركة أعلى الصفحة:</p>
-        <ul><li><b>Editor</b> = مدير: يعدّل المنتجات والأسعار والإعدادات، ويتابع كل الطلبات.</li><li><b>Contributor</b> = فريق الطلبات: يضيف الطلبات وطلبات المؤسسات ويحرّكها بين المراحل، ولا يعدّل الأسعار.</li><li><b>Viewer</b> أو الرابط العام = الزبائن: يتصفحون الموقع فقط، ويطلبون عبر واتساب.</li></ul></section></div>`;
+      ${window.TAZKAR_SITE ? `<section><h3>الفريق</h3><p>المدير يعدّل المنتجات والأسعار والإعدادات. فريق الطلبات يتابع الطلبات وطلبات المؤسسات فقط. لإضافة عضو جديد: من لوحة Supabase ← Authentication ← Add user، ثم يظهر هنا تلقائياً كفريق طلبات.</p><div id="teamList"><p>جارٍ التحميل…</p></div></section>` : `<section><h3>من يدخل اللوحة؟</h3><p>تُدار الصلاحيات من زر المشاركة أعلى الصفحة:</p>
+        <ul><li><b>Editor</b> = مدير: يعدّل المنتجات والأسعار والإعدادات، ويتابع كل الطلبات.</li><li><b>Contributor</b> = فريق الطلبات: يضيف الطلبات وطلبات المؤسسات ويحرّكها بين المراحل، ولا يعدّل الأسعار.</li><li><b>Viewer</b> أو الرابط العام = الزبائن: يتصفحون الموقع فقط، ويطلبون عبر واتساب.</li></ul></section>`}</div>`;
+    if (window.TAZKAR_SITE) renderTeam();
   }
 }
+
+async function renderTeam() {
+  const box = $('teamList'); if (!box) return;
+  const list = await TAZKAR_SITE.team();
+  box.innerHTML = list.map(m => `<div class="row" style="align-items:center"><span style="flex:1;font-size:14px" dir="ltr">${esc(m.email || '')}</span><select data-role="${esc(m.user_id)}" ${m.user_id === myId ? 'disabled' : ''} aria-label="الدور" style="width:auto"><option value="staff" ${m.role === 'staff' ? 'selected' : ''}>فريق الطلبات</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>مدير</option></select></div>`).join('') || '<p>لا أعضاء بعد.</p>';
+}
+$('adm').addEventListener('change', async e => {
+  const r = e.target.closest('[data-role]'); if (!r) return;
+  r.disabled = true; try { await TAZKAR_SITE.setRole(r.dataset.role, r.value); toast('تم تغيير الدور'); } catch (err) { toast('تعذّر الحفظ'); } r.disabled = false;
+});
 
 // ---- interactions on the board ----
 $('adm').addEventListener('click', async e => {
@@ -977,6 +995,34 @@ $('pForm').addEventListener('submit', async e => {
   try { if (curP) await db.doc('products/' + curP.id).set(data); else await db.collection('products').add(data); $('pDlg').close(); toast('حُفظ المنتج'); }
   catch (err) { showErr($('pErr'), 'تعذّر الحفظ. تعديل المنتجات للمدير (Editor) فقط.'); }
 });
+
+// ---- Vercel: save orders for the team, team sign-in ----
+if (window.TAZKAR_SITE) {
+  let lastO = '', lastC = '';
+  $('send').addEventListener('click', () => {
+    const ids = Object.keys(cart).filter(id => cart[id] > 0 && byId(id)); if (!ids.length) return;
+    const items = ids.map(id => ({q: cart[id], n: byId(id).n, p: byId(id).p}));
+    const d = {name: $('cName').value.trim() || 'زبون من الموقع', items, total: items.reduce((s, i) => s + i.q * i.p, 0), gift: $('cGift').value.trim()};
+    const k = JSON.stringify(d); if (k === lastO) return; lastO = k; TAZKAR_SITE.order(d);
+  });
+  $('qSend').addEventListener('click', () => {
+    const d = {org: $('qOrg').value.trim() || 'جهة من الموقع', type: $('qType').value, qty: +$('qQty').value || '', due: $('qDate').value, notes: $('qNote').value.trim(), contact: ''};
+    const k = JSON.stringify(d); if (k === lastC) return; lastC = k; TAZKAR_SITE.quote(d);
+  });
+  $('loginLink').hidden = false;
+  const lg = $('loginDlg');
+  $('loginLink').addEventListener('click', e => { e.preventDefault(); $('lgErr').hidden = true; lg.showModal(); });
+  lg.addEventListener('click', e => { if (e.target.closest('[data-dclose]') || e.target === lg) lg.close(); });
+  $('lgForm').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('lgBtn'); b.disabled = true;
+    try { await TAZKAR_SITE.signIn($('lgMail').value.trim(), $('lgPass').value); location.hash = 'team'; location.reload(); }
+    catch (err) { $('lgErr').textContent = 'البريد أو كلمة المرور غير صحيحة.'; $('lgErr').hidden = false; }
+    b.disabled = false;
+  });
+  TAZKAR_SITE.staff().then(s => { if (s) { $('loginLink').hidden = true; $('aOut').hidden = false; } });
+  $('aOut').onclick = async () => { await TAZKAR_SITE.signOut(); location.hash = ''; location.reload(); };
+  if (location.hash === '#login') $('loginLink').click();
+}
 
 // header: shrink on scroll, mobile menu, active section
 const hdr = $('hdr'), mnav = $('mnav'), mb = $('menuBtn');
