@@ -19,9 +19,6 @@
    TYPE Noto Naskh Arabic 700 for titles, Noto Kufi Arabic for text, as the guide specifies
    LAYOUT laptop: header bar, film hero with title bottom-right; phone: film band then title under it, then catalog */
 :root{color-scheme:light dark;--bg:light-dark(#FEF7EC,#161a16);--paper:light-dark(#fffaf2,#1e231e);--ink:light-dark(#1C1812,#f3ead9);--soft:light-dark(#5d564b,#c9bfae);--olive:#303D30;--olive2:light-dark(#3b4a3b,#26302a);--gold:#BC8C39;--goldt:light-dark(#8a6420,#d9ab5a);--sage:light-dark(#C6C9AF,#3a4236);--line:light-dark(#e3d8c4,#343b33)}
-:root{--star:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpolygon%20points='24.0,1.0%2031.0,7.2%2040.3,7.7%2040.8,17.0%2047.0,24.0%2040.8,31.0%2040.3,40.3%2031.0,40.8%2024.0,47.0%2017.0,40.8%207.7,40.3%207.2,31.0%201.0,24.0%207.2,17.0%207.7,7.7%2017.0,7.2'%20fill='%23303D30'%20stroke='%23BC8C39'%20stroke-width='1.4'%20stroke-linejoin='round'/%3E%3Cpolygon%20points='24.0,1.0%2031.0,7.2%2040.3,7.7%2040.8,17.0%2047.0,24.0%2040.8,31.0%2040.3,40.3%2031.0,40.8%2024.0,47.0%2017.0,40.8%207.7,40.3%207.2,31.0%201.0,24.0%207.2,17.0%207.7,7.7%2017.0,7.2'%20fill='none'%20stroke='%23BC8C39'%20stroke-width='.6'%20stroke-opacity='.55'%20transform='translate(24%2024)%20scale(.8)%20translate(-24%20-24)'/%3E%3C/svg%3E")}
-.st{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;background:var(--star) center/contain no-repeat;color:#E6C27A}
-.st svg{width:46%;height:46%}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip;margin:0}
@@ -57,22 +54,12 @@ header .wrap nav a::after{content:"";position:absolute;inset-inline:0;bottom:-2p
 header .wrap nav a:hover,header .wrap nav a.on{color:var(--ink)}
 header .wrap nav a:hover::after,header .wrap nav a.on::after{transform:scaleX(1)}
 .acts-h{display:flex;align-items:center;gap:10px}
-.iconbtn{position:relative;width:52px;height:52px;border:0;padding:0;background:var(--star) center/contain no-repeat;color:#E6C27A;display:grid;place-items:center;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.4,.5,1),filter .3s}
-.iconbtn:hover{transform:rotate(22.5deg);filter:drop-shadow(0 4px 10px rgba(188,140,57,.35))}
-.iconbtn:hover svg{transform:rotate(-22.5deg)}
-.iconbtn svg{width:22px;height:22px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.iconbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:50%}
-.cartbtn b{position:absolute;top:-2px;inset-inline-start:-2px;background:var(--gold);color:#1C1812;border-radius:999px;min-width:21px;height:21px;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg);transition:transform .5s}
-.cartbtn:hover b{transform:rotate(-22.5deg)}
-@media(prefers-reduced-motion:reduce){.iconbtn,.iconbtn svg{transition:none}.iconbtn:hover,.iconbtn:hover svg,.cartbtn:hover b{transform:none}}
-.playbtn{padding-inline-start:6px}
-.playbtn .st{width:36px;height:36px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.playbtn:hover .st{transform:rotate(22.5deg)}
-.header-wa{gap:10px;padding:0 8px 0 20px;min-height:48px}
-.header-wa i{width:38px;height:38px;background:var(--star) center/contain no-repeat;color:#E6C27A;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.header-wa:hover i{transform:rotate(22.5deg)}
-.header-wa:hover i svg{transform:rotate(-22.5deg)}
-.header-wa i svg{transition:transform .5s}
+.iconbtn{position:relative;width:44px;height:44px;border:0;padding:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:50%;transition:color .2s}
+.iconbtn:hover{color:var(--goldt)}
+.iconbtn svg{width:24px;height:24px}
+.iconbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cartbtn b{position:absolute;top:2px;inset-inline-start:0;background:var(--olive);color:#FEF7EC;border-radius:999px;min-width:18px;height:18px;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+.header-wa{padding:0 22px}
 .header-wa svg{width:18px;height:18px}
 .menubtn{display:none}
 .mnav{display:block;margin-top:12px;border-top:1px solid var(--line)}
@@ -132,13 +119,12 @@ header .wrap nav a:hover::after,header .wrap nav a.on::after{transform:scaleX(1)
 .corp .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .corp .lead{color:#d8d2c2}
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
-.services div{border-top:1px solid rgba(254,247,236,.22);padding-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start}
-.services .st{grid-row:span 2;width:48px;height:48px}
+.services div{border-top:1px solid rgba(254,247,236,.22);padding-top:12px}
 .services h3{font-size:18px;color:#e6c27f}
 .services p{font-size:14px;color:#d8d2c2}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;counter-reset:s}
 .steps div{background:rgba(254,247,236,.07);border-radius:12px;padding:12px;font-size:13.5px}
-.steps b{display:grid;place-items:center;width:46px;height:46px;margin-bottom:8px;background:var(--star) center/contain no-repeat;font-family:"Noto Naskh Arabic",serif;font-size:20px;color:#E6C27A;line-height:1}
+.steps b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:24px;color:var(--gold)}
 form.quote{background:#FEF7EC;color:#1C1812;border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;gap:14px;align-self:start}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
 input,select,textarea{font:16px "Noto Kufi Arabic",sans-serif;padding:10px 12px;border:1px solid #d8ccb5;border-radius:10px;background:#fffdf8;color:#1C1812;width:100%}
@@ -160,9 +146,6 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(
 footer img{height:44px;width:auto}
 footer p,footer li{font-size:14px;color:#bdb3a1}
 footer ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
-footer .ci{gap:10px}
-footer .ci li{display:flex;align-items:center;gap:10px}
-footer .ci .st{width:36px;height:36px}
 footer h3{font-size:18px;color:#FEF7EC}
 footer .sample{grid-column:1/-1;border-top:1px solid #39332a;padding-top:16px;font-size:12.5px;color:#968c7b}
 /* drawer */
@@ -186,19 +169,15 @@ dialog video{width:100%;display:block}
 dialog .x{position:absolute;top:6px;inset-inline-start:6px;color:#fff;z-index:2}
 /* gift assistant */
 .botbtn{position:fixed;z-index:35;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);inset-inline-end:max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:none;padding:0}
-.botbtn .orb{width:70px;height:70px;background:var(--star) center/contain no-repeat;display:grid;place-items:center;filter:drop-shadow(0 6px 14px rgba(28,24,18,.3));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.botbtn:hover .orb{transform:rotate(22.5deg)}
-.botbtn:hover .orb img{transform:rotate(-22.5deg)}
-.botbtn .orb img{transition:transform .5s}
+.botbtn .orb{width:60px;height:60px;border-radius:50%;background:var(--olive);display:grid;place-items:center;box-shadow:0 6px 18px rgba(28,24,18,.28);border:2px solid var(--gold)}
 .botbtn .orb img{width:30px}
 .botbtn .hint{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font:500 14px "Noto Kufi Arabic",sans-serif;box-shadow:0 4px 12px rgba(28,24,18,.12);white-space:nowrap}
-.botbtn:focus-visible .orb{outline:2px solid var(--gold);outline-offset:3px;border-radius:50%}
+.botbtn:focus-visible .orb{outline:2px solid var(--gold);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.botbtn .orb{animation:pulse 2.6s ease-in-out 3}}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .bot{position:fixed;z-index:45;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);inset-inline-end:max(18px,env(safe-area-inset-left,0px));width:min(380px,calc(100vw - 32px));height:min(560px,calc(100svh - 130px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(28,24,18,.28);display:flex;flex-direction:column;overflow:hidden}
 .bot .bh{background:var(--olive);color:#FEF7EC;padding:12px 14px;display:flex;align-items:center;gap:10px}
-.bot .bh .st{width:40px;height:40px}
-.bot .bh .st img{width:50%}
+.bot .bh img{width:26px}
 .bot .bh b{font-family:"Noto Naskh Arabic",serif;font-size:18px}
 .bot .bh small{display:block;font-size:12px;color:#d8d2c2}
 .bot .bh .x{color:#FEF7EC;margin-inline-start:auto}
@@ -319,9 +298,9 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
   <nav aria-label="الأقسام"><a href="#catalog">الهدايا</a><a href="#crafts">الحرف اليدوية</a><a href="#boxes">صناديق المناسبات</a><a href="#corporate">المؤسسات والدروع</a><a href="#contact">تواصل</a></nav>
   <div class="acts-h">
     <button class="btn ghost teambtn" id="teamBtn" type="button" hidden>لوحة الفريق</button>
-    <button class="iconbtn cartbtn" id="openCart" type="button" aria-label="قائمة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.2"/><path d="M3 7.5h18V10H3z"/><path d="M12 7.5V20"/><path d="M12 7.5C10.5 4 7 4 7.2 6.2 7.4 7.6 10 7.5 12 7.5zM12 7.5c1.5-3.5 5-3.5 4.8-1.3-.2 1.4-2.8 1.3-4.8 1.3z"/></svg><b id="count" hidden>0</b></button>
-    <a class="btn gold header-wa" id="waTop" href="#"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z"/></svg></i>واتساب</a>
-    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M7 12h10M9 16h6"/></svg></button>
+    <button class="iconbtn cartbtn" id="openCart" type="button" aria-label="قائمة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.2"/><path d="M3 7.5h18V10H3z"/><path d="M12 7.5V20"/><path d="M12 7.5C10.5 4 7 4 7.2 6.2 7.4 7.6 10 7.5 12 7.5zM12 7.5c1.5-3.5 5-3.5 4.8-1.3-.2 1.4-2.8 1.3-4.8 1.3z"/></svg><b id="count" hidden>0</b></button>
+    <a class="btn gold header-wa" id="waTop" href="#">واتساب</a>
+    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 12h16M4 16h16"/></svg></button>
   </div>
 </div>
 <nav class="mnav" id="mnav" hidden aria-label="القائمة"><a href="#catalog">الهدايا</a><a href="#crafts">الحرف اليدوية</a><a href="#boxes">صناديق المناسبات</a><a href="#corporate">المؤسسات والدروع</a><a href="#contact">تواصل</a></nav>
@@ -333,7 +312,7 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
   <div class="in band" style="padding-block-start:0"><div class="wrap">
     <img class="mark" src="a/logo-light.png" alt="">
     <h1>هديّةُ اليوم،<br>وذكرى في كلّ يوم.</h1>
-    <div class="acts"><a class="btn gold" href="#catalog">تصفّح الهدايا</a><button class="btn ghost playbtn" type="button" id="playFilm"><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span>شاهد فيلم تَذكار</button></div>
+    <div class="acts"><a class="btn gold" href="#catalog">تصفّح الهدايا</a><button class="btn ghost" type="button" id="playFilm">شاهد فيلم تَذكار</button></div>
   </div></div>
 </section>
 
@@ -365,10 +344,10 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
     <h2>للمؤسسات والجهات</h2>
     <p class="lead">دروع تكريمية وشارات وهدايا مؤتمرات بشعار جهتكم، من التصميم حتى التسليم.</p>
     <div class="services">
-      <div><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v10a5 5 0 0 1-10 0z"/><path d="M9.5 8.5 12 6l2.5 2.5L12 11z"/><path d="M8 21h8M12 18v3"/></svg></span><h3>دروع تكريمية</h3><p>خشب الجوز والنحاس والكريستال، بحفر ليزر للشعار والإهداء.</p></div>
-      <div><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3.2 7.6-7 9-3.8-1.4-7-4.5-7-9V6z"/><path d="M12 8.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg></span><h3>شارات العضد</h3><p>تطريز دقيق بخيوط ملوّنة أو ذهبية، بلاصق أو فيلكرو أو للخياطة.</p></div>
-      <div><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.2"/><path d="M3 7.5h18V10H3zM12 7.5V20"/><path d="M12 7.5C10.5 4 7 4 7.2 6.2 7.4 7.6 10 7.5 12 7.5zM12 7.5c1.5-3.5 5-3.5 4.8-1.3-.2 1.4-2.8 1.3-4.8 1.3z"/></svg></span><h3>هدايا الوفود والمؤتمرات</h3><p>صناديق صدف ونحاسيات وأقلام محفورة، بتغليف يحمل شعاركم.</p></div>
-      <div><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l2.5 6M16 3l-2.5 6"/><circle cx="12" cy="15" r="5.5"/><path d="M12 12.3l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></svg></span><h3>ميداليات وأوسمة</h3><p>نحاس مطلي أو مؤكسد، مع علبة عرض وشهادة.</p></div>
+      <div><h3>دروع تكريمية</h3><p>خشب الجوز والنحاس والكريستال، بحفر ليزر للشعار والإهداء.</p></div>
+      <div><h3>شارات العضد</h3><p>تطريز دقيق بخيوط ملوّنة أو ذهبية، بلاصق أو فيلكرو أو للخياطة.</p></div>
+      <div><h3>هدايا الوفود والمؤتمرات</h3><p>صناديق صدف ونحاسيات وأقلام محفورة، بتغليف يحمل شعاركم.</p></div>
+      <div><h3>ميداليات وأوسمة</h3><p>نحاس مطلي أو مؤكسد، مع علبة عرض وشهادة.</p></div>
     </div>
     <div class="steps">
       <div><b>١</b>ترسلون الشعار والكمية</div>
@@ -397,14 +376,14 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
     <h2>لماذا تَذكار؟</h2>
     <p>في البيوت الدمشقية، يتسلّق الياسمين الجدران ويبقى عطره في الذاكرة. من هنا جاء اسمنا: هدية تُفرِح اليوم، وتبقى ذكرى في كل يوم.</p>
     <p>نعمل مع حِرَفيين في ورش الصدف والنحاس والنسيج والتطريز، ونختار كل قطعة بعناية، ثم نغلّفها بهويتنا: ورق عاجي، شريط زيتوني، وختم الياسمينة الذهبي.</p>
-    <button class="btn olive film playbtn" type="button" id="playFilm2"><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span>شاهد الفيلم</button>
+    <button class="btn olive film" type="button" id="playFilm2">شاهد الفيلم</button>
   </div>
 </div></section>
 
 
 <footer class="band" id="contact"><div class="wrap">
   <div><img src="a/logo-light.png" alt="تَذكار"><p style="margin-top:12px">هدايا دمشقية. هديّةُ اليوم، وذكرى في كلّ يوم.</p></div>
-  <div><h3>تواصل</h3><ul class="ci"><li><span class="st"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z"/></svg></span><span>واتساب: <span dir="ltr" id="waText">+963 900 000 000</span></span></li><li><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>البريد: <a href="mailto:tazkar.gifts@gmail.com" dir="ltr">tazkar.gifts@gmail.com</a></span></li><li><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span>دمشق، سوريا</span></li><li><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>يومياً من 10 صباحاً حتى 8 مساءً</span></li></ul></div>
+  <div><h3>تواصل</h3><ul><li>واتساب: <span dir="ltr" id="waText">+963 900 000 000</span></li><li>البريد: <a href="mailto:tazkar.gifts@gmail.com" dir="ltr">tazkar.gifts@gmail.com</a></li><li>دمشق، سوريا</li><li>يومياً من 10 صباحاً حتى 8 مساءً</li></ul></div>
   <div><h3>تصفّح</h3><ul><li><a href="#catalog">المجموعات</a></li><li><a href="#boxes">صناديق المناسبات</a></li><li><a href="#corporate">المؤسسات والدروع</a></li><li><a href="#" data-bot-open>اسأل مساعد تَذكار</a></li><li id="teamLink" hidden><a href="#team">لوحة الفريق</a></li></ul></div>
   <p class="sample">رقم التواصل والعنوان والأسعار نموذجية إلى حين اعتماد البيانات الفعلية.</p>
 </div></footer>
@@ -421,7 +400,7 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
 
 <button class="botbtn" type="button" id="botBtn" aria-label="مساعد تَذكار"><span class="orb"><img src="a/jasmine.png" alt=""></span><span class="hint">محتار بالهدية؟ اسألني</span></button>
 <section class="bot" id="bot" hidden aria-label="مساعد تَذكار">
-  <div class="bh"><span class="st"><img src="a/jasmine.png" alt=""></span><div><b>مساعد تَذكار</b><small>يقترح الهدية ويجيب عن أسئلتك</small></div><button class="x" type="button" id="botClose" aria-label="إغلاق">×</button></div>
+  <div class="bh"><img src="a/jasmine.png" alt=""><div><b>مساعد تَذكار</b><small>يقترح الهدية ويجيب عن أسئلتك</small></div><button class="x" type="button" id="botClose" aria-label="إغلاق">×</button></div>
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <form class="bf" id="botForm"><input id="botIn" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="سؤالك"><button class="btn olive" type="submit">إرسال</button></form>
 </section>
