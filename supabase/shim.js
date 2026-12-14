@@ -37,12 +37,12 @@
           listen(t, async () => { const {data} = await sb.from(t).select('id,data').eq('id', id).maybeSingle(); next(data ? snapDoc(data) : {id, exists: false, data: () => undefined}); });
           return () => {};
         },
-        async set(d) { const {error} = await sb.from(t).upsert({id, data: d}); if (error) fail(error); },
+        async set(d) { const {data: r, error} = await sb.from(t).upsert({id, data: d}).select('id'); if (error || !r || !r.length) fail(error); },
         async update(d) {
           const {data: cur, error: e1} = await sb.from(t).select('data').eq('id', id).single(); if (e1) fail(e1);
-          const {error} = await sb.from(t).update({data: {...cur.data, ...d}}).eq('id', id); if (error) fail(error);
+          const {data: r, error} = await sb.from(t).update({data: {...cur.data, ...d}}).eq('id', id).select('id'); if (error || !r || !r.length) fail(error);
         },
-        async delete() { const {error} = await sb.from(t).delete().eq('id', id); if (error) fail(error); }
+        async delete() { const {data: r, error} = await sb.from(t).delete().eq('id', id).select('id'); if (error || !r || !r.length) fail(error); }
       };
     }
   };
@@ -96,7 +96,7 @@
     async signOut() { await sb.auth.signOut(); },
     staff,
     async team() { const {data} = await sb.from('staff').select('user_id,email,name,role').order('email'); return data || []; },
-    async setRole(uid, role) { const {error} = await sb.from('staff').update({role}).eq('user_id', uid); if (error) fail(error); },
+    async setRole(uid, role) { const {data: r, error} = await sb.from('staff').update({role}).eq('user_id', uid).select('user_id'); if (error || !r || !r.length) fail(error); },
     async setName(uid, name) { const {error} = await sb.from('staff').update({name}).eq('user_id', uid); if (error) fail(error); }
   };
 })();
