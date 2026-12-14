@@ -28,3 +28,35 @@ if cfg.get('url') and cfg.get('key'):
 body = body[:i] + body[i:].replace('<script>\n{', sb + '<script>\n{', 1)
 open('index.html', 'w', encoding='utf8').write(head + title + '\n' + body[:i] + '\n</head>\n<body>\n' + body[i:] + '\n</body>\n</html>\n')
 print('built', 'with supabase' if sb else 'static')
+
+# ---- security headers (CSP with hashes of the inline scripts) ----
+import re, hashlib, base64
+html = open('index.html', encoding='utf8').read()
+hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(m.encode('utf8')).digest()).decode() + "'"
+          for m in re.findall(r'<script>(.*?)</script>', html, re.S)]
+sb_host = cfg.get('url', '').replace('https://', '')
+csp = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' " + " ".join(hashes),
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: blob:" + (f" https://{sb_host}" if sb_host else ""),
+    "media-src 'self'",
+    "connect-src 'self'" + (f" https://{sb_host} wss://{sb_host}" if sb_host else ""),
+    "frame-src 'none'", "frame-ancestors 'none'", "object-src 'none'",
+    "base-uri 'self'", "form-action 'self'", "upgrade-insecure-requests"])
+sec = [
+    {"key": "Content-Security-Policy", "value": csp},
+    {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload"},
+    {"key": "X-Content-Type-Options", "value": "nosniff"},
+    {"key": "X-Frame-Options", "value": "DENY"},
+    {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+    {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"},
+    {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
+]
+vj = {"cleanUrls": True, "headers": [
+    {"source": "/(.*)", "headers": sec},
+    {"source": "/a/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
+    {"source": "/supabase/(.*).sql", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}
+json.dump(vj, open('vercel.json', 'w'), indent=2)
+print('csp hashes', len(hashes))
