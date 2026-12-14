@@ -11,7 +11,11 @@ head = '''<!doctype html>
 <meta name="description" content="تَذكار: هدايا دمشقية مصنوعة يدوياً. صدف وموزاييك، نحاسيات، بروكار، أقلام، عطور، دروع تكريمية وشارات. هديّةُ اليوم، وذكرى في كلّ يوم.">
 <meta property="og:title" content="تَذكار | هدايا دمشقية">
 <meta property="og:description" content="هديّةُ اليوم، وذكرى في كلّ يوم.">
-<meta property="og:image" content="/a/hero.jpg">
+<meta property="og:image" content="https://tazkar.vercel.app/a/hero.jpg">
+<meta property="og:url" content="https://tazkar.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#303D30">
 <link rel="icon" href="/a/jasmine.png">
 '''
 lines = s.split('\n'); title = lines[0]

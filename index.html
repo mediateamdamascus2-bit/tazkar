@@ -6,7 +6,11 @@
 <meta name="description" content="تَذكار: هدايا دمشقية مصنوعة يدوياً. صدف وموزاييك، نحاسيات، بروكار، أقلام، عطور، دروع تكريمية وشارات. هديّةُ اليوم، وذكرى في كلّ يوم.">
 <meta property="og:title" content="تَذكار | هدايا دمشقية">
 <meta property="og:description" content="هديّةُ اليوم، وذكرى في كلّ يوم.">
-<meta property="og:image" content="/a/hero.jpg">
+<meta property="og:image" content="https://tazkar.vercel.app/a/hero.jpg">
+<meta property="og:url" content="https://tazkar.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#303D30">
 <link rel="icon" href="/a/jasmine.png">
 <title>تذكار هدايا دمشقية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,6 +97,7 @@ header .wrap nav a:hover::after,header .wrap nav a.on::after{transform:scaleX(1)
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 26px}
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14px "Noto Kufi Arabic",sans-serif;cursor:pointer;min-height:40px}
 .chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#FEF7EC}
+.gempty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px 16px;border:1px dashed var(--line);border-radius:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
 .card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .card .pic{aspect-ratio:4/3;background:var(--sage);overflow:hidden}
@@ -206,6 +211,7 @@ dialog .x{position:absolute;top:6px;inset-inline-start:6px;color:#fff;z-index:2}
 :root[data-theme=dark] .logo .d{display:none}:root[data-theme=dark] .logo .l{display:block}
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}}
 [hidden]{display:none!important}
+html{scroll-padding-top:84px}
 /* team dashboard */
 .teambtn{min-height:40px;padding:0 14px;font-size:14px}
 .adm{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;overscroll-behavior:contain}
@@ -327,7 +333,7 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
   <p class="lead">اختر الهدية وأرفق معها كلماتك. أضف ما يعجبك إلى قائمة الطلب، ثم أرسلها إلينا عبر واتساب برسالة واحدة.</p>
   <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">المنتجات والأسعار المعروضة نموذجية، وتُستبدل بالمنتجات الفعلية. الأسعار بالدولار الأمريكي.</p>
+  <p class="note">الأسعار بالدولار الأمريكي، ونؤكد السعر النهائي معك عبر واتساب.</p>
 </div></section>
 
 <section class="band" id="boxes"><div class="wrap boxes">
@@ -358,7 +364,7 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
   </div>
   <form class="quote" id="quote">
     <h3>اطلب عرض سعر</h3>
-    <label for="qOrg">اسم الجهة<input id="qOrg" required placeholder="مثال: إدارة التأهيل والتدريب"></label>
+    <label for="qOrg">اسم الجهة<input id="qOrg" required placeholder="اسم الشركة أو المؤسسة أو الجامعة"></label>
     <div class="two">
       <label for="qType">نوع الطلب<select id="qType"><option>دروع تكريمية</option><option>شارات العضد</option><option>هدايا الوفود والمؤتمرات</option><option>ميداليات وأوسمة</option><option>أخرى</option></select></label>
       <label for="qQty">الكمية<input id="qQty" type="number" min="1" value="50" inputmode="numeric"></label>
@@ -383,9 +389,9 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
 
 <footer class="band" id="contact"><div class="wrap">
   <div><img src="a/logo-light.png" alt="تَذكار"><p style="margin-top:12px">هدايا دمشقية. هديّةُ اليوم، وذكرى في كلّ يوم.</p></div>
-  <div><h3>تواصل</h3><ul><li>واتساب: <span dir="ltr" id="waText">+963 900 000 000</span></li><li>البريد: <a href="mailto:tazkar.gifts@gmail.com" dir="ltr">tazkar.gifts@gmail.com</a></li><li>دمشق، سوريا</li><li>يومياً من 10 صباحاً حتى 8 مساءً</li></ul></div>
+  <div><h3>تواصل</h3><ul><li id="waLine" hidden>واتساب: <span dir="ltr" id="waText"></span></li><li>البريد: <a href="mailto:tazkar.gifts@gmail.com" dir="ltr">tazkar.gifts@gmail.com</a></li><li>دمشق، سوريا</li><li>يومياً من 10 صباحاً حتى 8 مساءً</li></ul></div>
   <div><h3>تصفّح</h3><ul><li><a href="#catalog">المجموعات</a></li><li><a href="#boxes">صناديق المناسبات</a></li><li><a href="#corporate">المؤسسات والدروع</a></li><li><a href="#" data-bot-open>اسأل مساعد تَذكار</a></li><li id="teamLink" hidden><a href="#team">لوحة الفريق</a></li><li id="loginLink" hidden><a href="#login">دخول الفريق</a></li></ul></div>
-  <p class="sample">رقم التواصل والعنوان والأسعار نموذجية إلى حين اعتماد البيانات الفعلية.</p>
+  <p class="sample">© تَذكار. هدايا دمشقية مصنوعة يدوياً.</p>
 </div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -472,7 +478,9 @@ dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;objec
 <script src="/supabase/shim.js"></script>
 <script>
 {
-let WA_NUMBER = ''; // ضع رقم واتساب هنا بالصيغة الدولية بدون + مثل 9639XXXXXXXX
+let WA_NUMBER = '';
+const normWA = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (/^0\d{9}$/.test(d)) d = '963' + d.slice(1); return d; };
+const showWA = d => d.startsWith('963') && d.length === 12 ? `+963 ${d.slice(3, 6)} ${d.slice(6, 9)} ${d.slice(9)}` : '+' + d; // ضع رقم واتساب هنا بالصيغة الدولية بدون + مثل 9639XXXXXXXX
 const waLink = t => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
@@ -506,7 +514,7 @@ const BOXES = [
  {id:102,c:'box',n:'صندوق التخرّج',d:'قلم فاخر محفور بالاسم، ميدالية نحاسية، وبطاقة تهنئة.',p:60},
  {id:103,c:'box',n:'صندوق ضيافة الشام',d:'فانوس نحاسي، ماء الورد الدمشقي، ومحفظة بروكار. لرمضان والأعياد.',p:110}
 ];
-let P = SAMPLE.slice(), BOXL = BOXES.slice();
+let P = window.TAZKAR_SITE ? [] : SAMPLE.slice(), BOXL = window.TAZKAR_SITE ? [] : BOXES.slice();
 let ALL = [...P, ...BOXL];
 
 // gold line illustrations for items without photos
@@ -530,21 +538,24 @@ const ART = {
 const imgSrc = it => it.asset ? (/^https:\/\//.test(it.asset) ? it.asset : '/_blob/' + encodeURIComponent(it.asset)) : it.img ? 'a/' + encodeURIComponent(it.img) : it.c === 'box' ? 'a/bag.jpg' : '';
 const pic = it => imgSrc(it) ? `<img src="${imgSrc(it)}" alt="${esc(it.n)}" loading="lazy">`
   : `<svg viewBox="0 0 200 150" role="img" aria-label="${esc(it.n)}"><rect width="200" height="150" fill="var(--sage)"/><circle cx="100" cy="75" r="62" fill="color-mix(in srgb,var(--bg) 55%,transparent)"/>${ART[it.art]||'<image href="a/jasmine.png" x="76" y="52" width="48" height="46"/>'}</svg>`;
-const money = (p, unit) => `$${p}${unit ? ` <small>${unit}</small>` : ''}`;
+const money = (p, unit) => `$${esc(String(p))}${unit ? ` <small>${esc(unit)}</small>` : ''}`;
 
 $('craftList').innerHTML = CRAFTS.map(([img, t, d]) => `<article class="craft"><img src="a/${img}.jpg" alt="${t}" loading="lazy"><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
 
 let cat = 'all';
-const renderChips = () => $('chips').innerHTML = CATS.map(([k, t]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('');
-const renderGrid = () => $('grid').innerHTML = (cat === 'box' ? BOXL : P.filter(x => cat === 'all' || x.c === cat)).map(x => `
+const renderChips = () => { if (cat !== 'all' && !ALL.some(x => x.c === cat)) cat = 'all'; $('chips').innerHTML = CATS.filter(([k]) => k === 'all' || ALL.some(x => x.c === k)).map(([k, t]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join(''); };
+let LOAD = window.TAZKAR_SITE ? 'loading' : 'ok';
+const renderGrid = () => { const list = cat === 'all' ? [...P, ...BOXL] : ALL.filter(x => x.c === cat);
+  if (!list.length) { $('grid').innerHTML = `<p class="gempty">${LOAD === 'loading' ? 'جارٍ تحميل الهدايا…' : LOAD === 'fail' ? 'تعذّر تحميل الهدايا الآن. تواصل معنا عبر واتساب وسنرسل لك المجموعة.' : 'لا توجد هدايا في هذا القسم حالياً.'}</p>`; return; }
+  $('grid').innerHTML = list.map(x => `
   <article class="card"><div class="pic">${pic(x)}</div><div class="body">
     <span class="tag">${(CATS.find(c => c[0] === x.c) || ['', ''])[1]}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
-    <div class="row"><span class="price">${money(x.p, x.unit)}</span><button class="btn olive add" type="button" data-add="${x.id}">أضف للطلب</button></div>
-  </div></article>`).join('');
+    <div class="row"><span class="price">${money(x.p, x.unit)}</span><button class="btn olive add" type="button" data-add="${esc(x.id)}">أضف للطلب</button></div>
+  </div></article>`).join(''); };
 $('chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; renderChips(); renderGrid(); });
 renderChips(); renderGrid();
 
-const renderBoxes = () => $('boxList').innerHTML = BOXL.map(b => `<div class="bx"><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p><div class="side"><span class="price">${money(b.p)}</span><button class="btn olive add" type="button" data-add="${b.id}">أضف للطلب</button></div></div>`).join('');
+const renderBoxes = () => { $('boxes').hidden = !BOXL.length && LOAD === 'ok'; $('boxList').innerHTML = BOXL.map(b => `<div class="bx"><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p><div class="side"><span class="price">${money(b.p)}</span><button class="btn olive add" type="button" data-add="${esc(b.id)}">أضف للطلب</button></div></div>`).join(''); };
 renderBoxes();
 
 // cart
@@ -559,7 +570,7 @@ function renderCart() {
   const sum = ids.reduce((s, id) => s + cart[id] * byId(id).p, 0);
   $('sum').textContent = '$' + sum.toLocaleString('en');
   $('items').innerHTML = ids.length ? ids.map(id => { const x = byId(id); return `<div class="it"><b>${esc(x.n)}</b><span class="price">$${x.p * cart[id]}</span>
-    <div class="q"><button type="button" data-inc="${id}" aria-label="زيادة">+</button><span>${cart[id]}</span><button type="button" data-dec="${id}" aria-label="إنقاص">−</button></div></div>`; }).join('')
+    <div class="q"><button type="button" data-inc="${esc(id)}" aria-label="زيادة">+</button><span>${cart[id]}</span><button type="button" data-dec="${esc(id)}" aria-label="إنقاص">−</button></div></div>`; }).join('')
     : `<div class="empty"><img src="a/jasmine.png" alt="">قائمة الطلب فارغة.<br>أضف هدية من المجموعات.</div>`;
   const lines = ids.map(id => `• ${cart[id]} × ${byId(id).n} ($${byId(id).p * cart[id]})`).join('\n');
   const name = $('cName').value.trim(), gift = $('cGift').value.trim();
@@ -581,7 +592,7 @@ $('closeCart').onclick = $('scrim').onclick = () => openCart(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
 renderCart();
 
-const renderWA = () => { $('waTop').href = waLink('مرحباً تَذكار، أودّ الاستفسار عن هدية.'); if (WA_NUMBER) $('waText').textContent = '+' + WA_NUMBER; };
+const renderWA = () => { $('waTop').href = waLink('مرحباً تَذكار، أودّ الاستفسار عن هدية.'); $('waLine').hidden = !WA_NUMBER; if (WA_NUMBER) $('waText').textContent = showWA(WA_NUMBER); };
 renderWA();
 
 // corporate quote
@@ -608,11 +619,11 @@ const FAQ = [
  {q:'هل التغليف مشمول؟', k:['تغليف','علبة','بطاقة','كيس'], a:'كل هدية تصل في تغليف تَذكار: ورق عاجي وشريط زيتوني وختم الياسمينة، مع بطاقة إهداء بخط اليد، دون تكلفة إضافية.'},
  {q:'هل توصلون الطلبات؟', k:['توصيل','شحن','توصلون','محافظة','خارج'], a:'نوصل داخل دمشق، ونشحن إلى المحافظات وخارج سوريا بالاتفاق.'},
  {q:'طلبات المؤسسات والدروع', k:['مؤسسة','جهة','درع','دروع','شارة','شارات','عضد','كمية','شركة'], a:'نصمم الدروع وشارات العضد وهدايا الوفود بشعار جهتكم. شارات العضد من 50 قطعة، والدروع من قطعة واحدة. <a href="#corporate" data-close>املأ نموذج عرض السعر</a>.'},
- {q:'كيف يتم الدفع؟', k:['دفع','سعر','تحويل','نقدا','كاش'], a:'نتفق على طريقة الدفع عند تأكيد الطلب عبر واتساب. الأسعار المعروضة تقريبية حالياً.'}
+ {q:'كيف يتم الدفع؟', k:['دفع','سعر','تحويل','نقدا','كاش'], a:'نتفق على طريقة الدفع عند تأكيد الطلب عبر واتساب، ونؤكد معك السعر النهائي قبل التنفيذ.'}
 ];
 const WHO = [['family','أم أو أب'],['friend','صديق أو صديقة'],['work','زميل أو مدير'],['wedding','عروسان'],['grad','خرّيج'],['official','جهة أو ضيف رسمي']];
 const BUDGET = [['low','أقل من 30$',0,30],['mid','من 30 إلى 80$',30,80],['high','أكثر من 80$',80,1e9]];
-const FIT = {family:[2,14,8,1,4,15,5],friend:[14,9,6,12,7,4,2],work:[10,11,4,5,13,1],wedding:[101,1,14,2,3,8],grad:[102,10,6,11,12],official:[16,17,18,1,4,11]};
+const FIT = {family:['mosaic','perfume','textile','box','brass'],friend:['perfume','textile','pens','box','mosaic'],work:['pens','brass','mosaic','box','shields'],wedding:['box','mosaic','perfume','textile','brass'],grad:['pens','box','brass','shields','mosaic'],official:['shields','mosaic','brass','pens','patches']};
 let flow = null;
 const msgs = $('msgs');
 const say = (html, who = 'b') => { const d = document.createElement('div'); d.className = 'm ' + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
@@ -620,11 +631,17 @@ const sugs = list => { const d = document.createElement('div'); d.className = 's
 const menu = (skip) => sugs(FAQ.filter(f => f.q !== skip).map(f => ['q:' + f.q, f.q]));
 function recommend(who, b) {
   const [, , lo, hi] = BUDGET.find(x => x[0] === b);
-  let ids = FIT[who].filter(id => byId(id)).filter(id => { const p = byId(id).p; return p >= lo && p < hi; });
-  if (!ids.length) ids = FIT[who].filter(id => byId(id)).sort((x, y) => Math.abs(byId(x).p - lo) - Math.abs(byId(y).p - lo));
+  const pref = FIT[who], rank = x => { const i = pref.indexOf(x.c); return i < 0 ? 9 : i; };
+  const fits = ALL.filter(x => pref.includes(x.c));
+  let pool = fits.filter(x => x.p >= lo && x.p < hi);
+  if (!pool.length) pool = (fits.length ? fits : ALL).slice().sort((x, y) => Math.abs(x.p - lo) - Math.abs(y.p - lo));
+  pool = pool.slice().sort((x, y) => rank(x) - rank(y));
+  if (pool.length < 3) pool = pool.concat((fits.length ? fits : ALL).filter(x => !pool.includes(x)).sort((x, y) => Math.abs(x.p - lo) - Math.abs(y.p - lo)));
+  const ids = pool.map(x => x.id);
+  if (!ids.length) { say(`لم أجد هدايا مناسبة حالياً. <a href="${waLink('مرحباً تَذكار، أبحث عن هدية')}">اسألنا عبر واتساب</a> ونقترح عليك.`); flow = null; menu('ساعدني أختار هدية'); return; }
   say('هذه اقتراحاتي، ويمكنك إضافتها مباشرة إلى قائمة الطلب:');
   ids.slice(0, 3).forEach(id => { const x = byId(id); const d = document.createElement('div'); d.className = 'rec';
-    d.innerHTML = `<div class="ph">${x.c === 'box' ? '<img src="a/bag.jpg" alt="">' : pic(x)}</div><div><b>${esc(x.n)}</b><span>$${x.p}${x.unit ? ' ' + x.unit : ''}</span></div><button class="btn olive add" type="button" data-add="${x.id}">أضف للطلب</button>`;
+    d.innerHTML = `<div class="ph">${pic(x)}</div><div><b>${esc(x.n)}</b><span>${money(x.p, x.unit)}</span></div><button class="btn olive add" type="button" data-add="${esc(x.id)}">أضف للطلب</button>`;
     msgs.appendChild(d); });
   say('لا تنسَ كتابة نص الإهداء في قائمة الطلب، ونكتبه لك على البطاقة بخط اليد.');
   flow = null; menu('ساعدني أختار هدية');
@@ -672,13 +689,13 @@ const docsOf = snap => snap.docs.map(d => ({...d.data(), id: d.id}));
 
 function applyProducts(list) {
   const act = list.filter(x => x.active !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-  P = act.filter(x => x.c !== 'box'); BOXL = act.filter(x => x.c === 'box'); ALL = [...P, ...BOXL];
-  renderGrid(); renderBoxes(); renderCart();
+  P = act.filter(x => x.c !== 'box'); BOXL = act.filter(x => x.c === 'box'); ALL = [...P, ...BOXL]; LOAD = 'ok';
+  renderChips(); renderGrid(); renderBoxes(); renderCart();
 }
 
 (async () => {
   try {
-    if (!window.claude || !claude.use) return;
+    if (!window.claude || !claude.use) { if (LOAD === 'loading') { LOAD = 'fail'; renderGrid(); } return; }
     const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
     db = d; me = u;
     if (me) {
@@ -687,14 +704,15 @@ function applyProducts(list) {
       canW = isAdmin || w === true;
       try { myId = await me.id(); } catch (e) {}
     }
-    if (!db) return;
+    if (!db) { if (LOAD === 'loading') { LOAD = 'fail'; renderGrid(); } return; }
+    setTimeout(() => { if (LOAD === 'loading') { LOAD = 'fail'; renderGrid(); } }, 10000);
     db.collection('products').onSnapshot(s => {
       if (s.empty && s.metadata && s.metadata.fromCache) return;
       D.products = docsOf(s); applyProducts(D.products); if (!$('adm').hidden) renderAdm();
-    }, () => {});
+    }, () => { if (!ALL.length) { LOAD = 'fail'; renderGrid(); } });
     db.doc('settings/site').onSnapshot(s => {
       if (!s.exists) return;
-      const w = String((s.data() || {}).wa || '').replace(/\D/g, '');
+      const w = normWA((s.data() || {}).wa);
       if (w) { WA_NUMBER = w; renderWA(); renderCart(); renderQuote(); }
       if (!$('adm').hidden && tab === 'settings') renderAdm();
     }, () => {});
@@ -799,7 +817,7 @@ function renderAdm() {
         : `<div class="empty2">لا منتجات تطابق البحث.</div>`);
   } else if (tab === 'settings') {
     pane.innerHTML = `<div class="set">
-      <section><h3>رقم واتساب للطلبات</h3><p>تصل إليه رسائل الطلب وعروض الأسعار من الموقع. اكتبه بالصيغة الدولية، مثل 9639XXXXXXXX.</p>
+      <section><h3>رقم واتساب للطلبات</h3><p>تصل إليه رسائل الطلب وعروض الأسعار من الموقع. اكتبه كما تعرفه، مثل 0982569543، ونحوّله تلقائياً للصيغة الدولية.</p>
         <div class="row"><input id="sWa" dir="ltr" inputmode="tel" value="${esc(WA_NUMBER)}" aria-label="رقم واتساب"><button class="btn olive mini" type="button" id="sWaSave">حفظ</button></div></section>
       ${window.TAZKAR_SITE ? `<section><h3>الفريق</h3><p>المدير يعدّل المنتجات والأسعار والإعدادات. فريق الطلبات يتابع الطلبات وطلبات المؤسسات فقط. لإضافة عضو جديد: من لوحة Supabase ← Authentication ← Add user، ثم يظهر هنا «بانتظار الموافقة»، فتختار له دوره.</p><div id="teamList"><p>جارٍ التحميل…</p></div></section>` : `<section><h3>من يدخل اللوحة؟</h3><p>تُدار الصلاحيات من زر المشاركة أعلى الصفحة:</p>
         <ul><li><b>Editor</b> = مدير: يعدّل المنتجات والأسعار والإعدادات، ويتابع كل الطلبات.</li><li><b>Contributor</b> = فريق الطلبات: يضيف الطلبات وطلبات المؤسسات ويحرّكها بين المراحل، ولا يعدّل الأسعار.</li><li><b>Viewer</b> أو الرابط العام = الزبائن: يتصفحون الموقع فقط، ويطلبون عبر واتساب.</li></ul></section>`}</div>`;
@@ -828,7 +846,7 @@ $('adm').addEventListener('click', async e => {
     catch (err) { mv.disabled = false; toast('تعذّر الحفظ، حاول مجدداً'); }
   }
   if (e.target.id === 'sWaSave') {
-    const w = $('sWa').value.replace(/\D/g, '');
+    const w = normWA($('sWa').value);
     try { await db.doc('settings/site').set({wa: w}); toast('حُفظ رقم واتساب'); } catch (err) { toast('تعذّر الحفظ'); }
   }
 });
