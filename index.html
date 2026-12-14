@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="تَذكار: هدايا دمشقية مصنوعة يدوياً. صدف وموزاييك، نحاسيات، بروكار، أقلام، عطور، دروع تكريمية وشارات. هديّةُ اليوم، وذكرى في كلّ يوم.">
+<meta property="og:title" content="تَذكار | هدايا دمشقية">
+<meta property="og:description" content="هديّةُ اليوم، وذكرى في كلّ يوم.">
+<meta property="og:image" content="/a/hero.jpg">
+<link rel="icon" href="/a/jasmine.png">
+<title>تذكار هدايا دمشقية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and elegant: a Damascene gift house
+   IDEA the page behaves like a gift box from the brand guide: ivory paper, olive ribbon, gold jasmine seal
+   PICTURE the brand film playing full-bleed in the hero; real craft footage stills carry the craft section
+   COLOUR ivory paper #FEF7EC ground, warm ink #1C1812, olive #303D30 fields, jasmine gold #BC8C39, olive-leaf sage #C6C9AF
+   TYPE Noto Naskh Arabic 700 for titles, Noto Kufi Arabic for text, as the guide specifies
+   LAYOUT laptop: header bar, film hero with title bottom-right; phone: film band then title under it, then catalog */
+:root{color-scheme:light dark;--bg:light-dark(#FEF7EC,#161a16);--paper:light-dark(#fffaf2,#1e231e);--ink:light-dark(#1C1812,#f3ead9);--soft:light-dark(#5d564b,#c9bfae);--olive:#303D30;--olive2:light-dark(#3b4a3b,#26302a);--gold:#BC8C39;--goldt:light-dark(#8a6420,#d9ab5a);--sage:light-dark(#C6C9AF,#3a4236);--line:light-dark(#e3d8c4,#343b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.3;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+img{display:block}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--soft);max-width:60ch;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px "Noto Kufi Arabic",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.gold{background:var(--gold);color:#1C1812}
+.btn.gold:hover{background:#cf9d45}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn.olive{background:var(--olive);color:#FEF7EC}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;align-items:center;gap:20px}
+.logo img{height:40px;width:auto}
+.logo .l{display:none}
+nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.cartbtn{position:relative}
+.cartbtn b{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--olive);color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:12px;display:grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{position:relative;min-height:min(86svh,780px);display:grid;align-items:end;color:#FEF7EC;background:#1d241d;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,26,20,.92) 0%,rgba(20,26,20,.55) 38%,rgba(20,26,20,.05) 70%)}
+.hero .in{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,72px)}
+.hero img.mark{width:clamp(180px,22vw,280px);height:auto;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,5.2vw,64px);max-width:none}
+.hero p{font-size:clamp(16px,1.6vw,19px);max-width:46ch;margin-top:12px;color:#efe6d4}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+/* promises */
+.promise{background:var(--olive);color:#FEF7EC;padding-block:18px}
+.promise .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.promise div{display:flex;align-items:center;gap:10px;font-size:14px}
+.promise img{width:22px;height:auto;flex:none}
+/* crafts */
+.crafthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.crafts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.craft{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.craft img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.craft div{padding:14px 16px 18px}
+.craft p{color:var(--soft);font-size:14.5px;margin-top:4px}
+/* catalog */
+.cat{background:var(--paper);border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 26px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14px "Noto Kufi Arabic",sans-serif;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#FEF7EC}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card .pic{aspect-ratio:4/3;background:var(--sage);overflow:hidden}
+.card .pic img,.card .pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .tag{font-size:12.5px;color:var(--goldt)}
+.card h3{font-size:19px}
+.card p{font-size:14px;color:var(--soft);flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-weight:600;white-space:nowrap}
+.price small{font-weight:400;color:var(--soft);font-size:12.5px}
+.add{min-height:40px;padding:0 16px;font-size:14px}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+/* boxes */
+.boxes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.boxes>img{width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:16px}
+.blist{display:grid;gap:14px;margin-top:22px}
+.bx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.bx h3{font-size:21px}
+.bx p{grid-column:1;color:var(--soft);font-size:14.5px}
+.bx .side{grid-row:1/span 2;grid-column:2;display:grid;gap:8px;justify-items:end}
+/* corporate */
+.corp{background:var(--olive);color:#FEF7EC}
+.corp .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.corp .lead{color:#d8d2c2}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.services div{border-top:1px solid rgba(254,247,236,.22);padding-top:12px}
+.services h3{font-size:18px;color:#e6c27f}
+.services p{font-size:14px;color:#d8d2c2}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;counter-reset:s}
+.steps div{background:rgba(254,247,236,.07);border-radius:12px;padding:12px;font-size:13.5px}
+.steps b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:24px;color:var(--gold)}
+form.quote{background:#FEF7EC;color:#1C1812;border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;gap:14px;align-self:start}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px "Noto Kufi Arabic",sans-serif;padding:10px 12px;border:1px solid #d8ccb5;border-radius:10px;background:#fffdf8;color:#1C1812;width:100%}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* story + faq */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.story img{width:100%;border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+.story p{margin-top:14px;color:var(--soft);font-size:16.5px}
+.story .film{margin-top:22px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:22px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--goldt);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin-top:8px;font-size:15px}
+footer{background:#1C1812;color:#e9e0cf}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+footer img{height:44px;width:auto}
+footer p,footer li{font-size:14px;color:#bdb3a1}
+footer ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+footer h3{font-size:18px;color:#FEF7EC}
+footer .sample{grid-column:1/-1;border-top:1px solid #39332a;padding-top:16px;font-size:12.5px;color:#968c7b}
+/* drawer */
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(420px,100%);background:var(--bg);z-index:50;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-105%);transition:transform .3s ease}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(20,20,16,.45);z-index:40}
+.drawer .top{display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;font-size:28px;color:var(--ink);cursor:pointer;width:44px;height:44px}
+.items{flex:1;overflow:auto;margin:12px 0;display:grid;align-content:start;gap:10px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.it .q{display:flex;align-items:center;gap:6px}
+.q button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:16px}
+.empty{color:var(--soft);text-align:center;padding:40px 10px}
+.empty img{width:56px;margin:0 auto 10px;opacity:.8}
+.total{display:flex;justify-content:space-between;font-weight:600;margin:6px 0 10px}
+.drawer label{font-size:13.5px}
+.drawer textarea{min-height:64px}
+dialog{border:0;padding:0;background:#000;width:min(960px,94vw);border-radius:14px;overflow:hidden}
+dialog::backdrop{background:rgba(10,12,10,.8)}
+dialog video{width:100%;display:block}
+dialog .x{position:absolute;top:6px;inset-inline-start:6px;color:#fff;z-index:2}
+/* gift assistant */
+.botbtn{position:fixed;z-index:35;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);inset-inline-end:max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:none;padding:0}
+.botbtn .orb{width:60px;height:60px;border-radius:50%;background:var(--olive);display:grid;place-items:center;box-shadow:0 6px 18px rgba(28,24,18,.28);border:2px solid var(--gold)}
+.botbtn .orb img{width:30px}
+.botbtn .hint{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font:500 14px "Noto Kufi Arabic",sans-serif;box-shadow:0 4px 12px rgba(28,24,18,.12);white-space:nowrap}
+.botbtn:focus-visible .orb{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.botbtn .orb{animation:pulse 2.6s ease-in-out 3}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.bot{position:fixed;z-index:45;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);inset-inline-end:max(18px,env(safe-area-inset-left,0px));width:min(380px,calc(100vw - 32px));height:min(560px,calc(100svh - 130px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(28,24,18,.28);display:flex;flex-direction:column;overflow:hidden}
+.bot .bh{background:var(--olive);color:#FEF7EC;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.bot .bh img{width:26px}
+.bot .bh b{font-family:"Noto Naskh Arabic",serif;font-size:18px}
+.bot .bh small{display:block;font-size:12px;color:#d8d2c2}
+.bot .bh .x{color:#FEF7EC;margin-inline-start:auto}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.7}
+.m.b{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-start-start-radius:4px}
+.m.u{background:var(--olive);color:#FEF7EC;align-self:flex-end;border-start-end-radius:4px}
+.m a{color:var(--goldt);font-weight:600}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;align-self:stretch}
+.sug{border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:13.5px "Noto Kufi Arabic",sans-serif;cursor:pointer;min-height:36px}
+.sug:hover{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.rec{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;align-self:stretch}
+.rec .ph{width:56px;height:56px;border-radius:8px;overflow:hidden;background:var(--sage)}
+.rec .ph img,.rec .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.rec b{font-size:14px;display:block}
+.rec span{font-size:13px;color:var(--soft)}
+.rec .add{min-height:34px;padding:0 12px;font-size:13px}
+.bf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.bf input{flex:1;border-radius:999px}
+.bf button{min-height:44px;padding:0 16px}
+@media(max-width:600px){.botbtn .hint{display:none}.bot{inset-inline:12px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}}
+@media(max-width:980px){nav{display:none}.crafts{grid-template-columns:repeat(2,minmax(0,1fr))}.corp .wrap,.story,.boxes{grid-template-columns:minmax(0,1fr)}.boxes>img{max-height:340px;min-height:0}}
+@media(max-width:700px){.promise .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.faq,.services{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;display:block}.hero .poster{display:none}.hero video{position:relative;height:auto;aspect-ratio:16/10}.hero::after{display:none}.hero .in{background:#1d241d;padding-top:22px}.hero img.mark{display:none}.logo img{height:34px}.header-wa{display:none}}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.crafts{gap:12px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .d{display:none}:root:not([data-theme=light]) .logo .l{display:block}}
+:root[data-theme=dark] .logo .d{display:none}:root[data-theme=dark] .logo .l{display:block}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+[hidden]{display:none!important}
+/* team dashboard */
+.teambtn{min-height:40px;padding:0 14px;font-size:14px}
+.adm{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.adm .ah{position:sticky;top:0;z-index:2;background:var(--olive);color:#FEF7EC;padding:calc(env(safe-area-inset-top,0px) + 10px) max(4vw,16px) 0}
+.adm .ah .r1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.adm .ah img{height:30px;width:auto}
+.adm .ah h2{font-size:22px}
+.adm .role{font-size:12.5px;border:1px solid var(--gold);color:#f3dcae;border-radius:999px;padding:2px 10px}
+.adm .ah .back{margin-inline-start:auto;color:#FEF7EC;min-height:40px}
+.adm .tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.adm .tabs button{flex:none;background:none;border:0;color:#d8d2c2;font:500 15px "Noto Kufi Arabic",sans-serif;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;min-height:44px}
+.adm .tabs button[aria-selected=true]{color:#fff;border-color:var(--gold)}
+.adm .body{padding:18px max(4vw,16px) calc(env(safe-area-inset-bottom,0px) + 40px);max-width:1500px;margin-inline:auto}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi span{display:block;font-size:13px;color:var(--soft)}
+.kpi b{font:700 26px "Noto Naskh Arabic",serif;font-variant-numeric:tabular-nums}
+.kpi.hot{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar h3{margin-inline-end:auto}
+.bar input[type=search],.bar select{min-height:42px;width:auto}
+.bar label.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.bar label.ck input{width:18px;height:18px;min-height:0}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;align-items:start}
+.col{background:color-mix(in srgb,var(--sage) 40%,var(--bg));border-radius:14px;padding:10px;min-height:120px}
+.col h4{margin:0 0 8px;font:600 14px "Noto Kufi Arabic",sans-serif;display:flex;justify-content:space-between;align-items:center}
+.col h4 i{font-style:normal;background:var(--olive);color:#fff;border-radius:999px;min-width:24px;text-align:center;font-size:12px;padding:1px 7px}
+.col .none{font-size:13px;color:var(--soft);text-align:center;padding:14px 4px}
+.oc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;gap:4px}
+.oc .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.oc .t b{font-size:15px}
+.oc .no{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.oc p{font-size:13px;color:var(--soft);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.oc .f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.oc .f .price{font-size:15px}
+.oc .open{all:unset;cursor:pointer;display:grid;gap:4px}
+.oc .open:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.oc .nx{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:13px "Noto Kufi Arabic",sans-serif;padding:4px 10px;cursor:pointer;min-height:34px}
+.oc .nx:hover{border-color:var(--gold)}
+.due{font-size:12px;border-radius:999px;padding:1px 8px;background:color-mix(in srgb,var(--sage) 60%,transparent);justify-self:start}
+.due.soon{background:color-mix(in srgb,var(--gold) 30%,transparent)}
+.due.late{background:#b4442f;color:#fff}
+.empty2{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+.empty2 img{width:48px;margin:0 auto 8px;opacity:.8}
+.ptable{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:64px minmax(0,2fr) minmax(0,1fr) 110px 90px auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.pr.off{opacity:.55}
+.pr .th{width:64px;height:52px;border-radius:8px;overflow:hidden;background:var(--sage)}
+.pr .th img,.pr .th svg{width:100%;height:100%;object-fit:cover;display:block}
+.pr b{display:block;font-size:15px}
+.pr small{color:var(--soft);font-size:12.5px}
+.pr .price{font-variant-numeric:tabular-nums}
+.sw{display:flex;align-items:center;gap:6px;font-size:13px}
+.sw input{width:18px;height:18px;min-height:0;accent-color:var(--olive)}
+.mini{min-height:38px;padding:0 14px;font-size:14px}
+.note2{font-size:13px;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.set{max-width:640px;display:grid;gap:16px}
+.set section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.set h3{margin-bottom:8px}
+.set p,.set li{font-size:14px;color:var(--soft)}
+.set ul{padding-inline-start:18px;margin:6px 0 0}
+.set .row{display:flex;gap:8px;margin-top:10px}
+.set .row input{flex:1}
+dialog.ed{background:var(--bg);color:var(--ink);width:min(620px,96vw);max-height:92svh;padding:0;border-radius:16px;overflow:auto}
+dialog.ed form{padding:18px 20px;display:grid;gap:10px}
+dialog.ed .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog.ed .x{color:var(--ink);position:static;flex:none}
+dialog.ed .paste{background:color-mix(in srgb,var(--sage) 40%,var(--bg));border-radius:12px;padding:10px;display:grid;gap:8px}
+dialog.ed .paste textarea{min-height:90px;font-size:14px}
+dialog.ed .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+dialog.ed .acts .del{margin-inline-start:auto;background:transparent;border:1px solid #b4442f;color:#b4442f}
+dialog.ed .acts .del.sure{background:#b4442f;color:#fff}
+dialog.ed .meta{font-size:12.5px;color:var(--soft)}
+dialog.ed .err{color:#b4442f;font-size:13.5px}
+dialog.ed .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+dialog.ed .imgrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+dialog.ed .imgrow .th{width:84px;height:66px;border-radius:8px;overflow:hidden;background:var(--sage)}
+dialog.ed .imgrow .th img,dialog.ed .imgrow .th svg{width:100%;height:100%;object-fit:cover;display:block}
+.toast{position:fixed;z-index:90;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);inset-inline-start:50%;transform:translateX(50%);background:var(--olive);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{grid-column:1/-1}.adm .ah .back{min-height:36px;padding:0 14px;font-size:14px}.pr{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"th n n" "th c p" "sw sw e"}.pr .th{grid-area:th;width:56px}.pr .n{grid-area:n}.pr .c{grid-area:c}.pr .price{grid-area:p}.pr .sw{grid-area:sw}.pr .e{grid-area:e}}
+@media(max-width:520px){dialog.ed .three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kb{grid-auto-columns:minmax(78vw,1fr)}}
+</style>
+</head>
+<body>
+
+
+<div dir="rtl" lang="ar">
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="تذكار"><img class="d" src="a/logo-dark.png" alt="تَذكار"><img class="l" src="a/logo-light.png" alt="تَذكار"></a>
+  <nav><a href="#catalog">الهدايا</a><a href="#crafts">الحِرَف</a><a href="#boxes">صناديق المناسبات</a><a href="#corporate">المؤسسات والدروع</a><a href="#contact">تواصل</a></nav>
+  <button class="btn ghost cartbtn" id="openCart" type="button" style="margin-inline-start:auto">قائمة الطلب<b id="count">0</b></button>
+  <button class="btn ghost teambtn" id="teamBtn" type="button" hidden>لوحة الفريق</button>
+  <a class="btn gold header-wa" id="waTop" href="#">واتساب</a>
+</div></header>
+
+<section class="hero" id="top">
+  <img class="poster" src="a/hero.jpg" alt="">
+  <video id="heroVid" src="a/hero.mp4" poster="a/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="in band" style="padding-block-start:0"><div class="wrap">
+    <img class="mark" src="a/logo-light.png" alt="">
+    <h1>هديّةُ اليوم،<br>وذكرى في كلّ يوم.</h1>
+    <div class="acts"><a class="btn gold" href="#catalog">تصفّح الهدايا</a><button class="btn ghost" type="button" id="playFilm">شاهد فيلم تَذكار</button></div>
+  </div></div>
+</section>
+
+
+<section class="band" id="crafts"><div class="wrap">
+  <div class="crafthead"><div><h2>من يد الحِرَفي إلى يدك</h2><p class="lead">كل هدية تمرّ على حرفة دمشقية عمرها مئات السنين، وتحمل ياسمينة تَذكار.</p></div></div>
+  <div class="crafts" id="craftList"></div>
+</div></section>
+
+<section class="band cat" id="catalog"><div class="wrap">
+  <h2>المجموعات</h2>
+  <p class="lead">اختر الهدية وأرفق معها كلماتك. أضف ما يعجبك إلى قائمة الطلب، ثم أرسلها إلينا عبر واتساب برسالة واحدة.</p>
+  <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">المنتجات والأسعار المعروضة نموذجية، وتُستبدل بالمنتجات الفعلية. الأسعار بالدولار الأمريكي.</p>
+</div></section>
+
+<section class="band" id="boxes"><div class="wrap boxes">
+  <img src="a/bag.jpg" alt="كيس تَذكار العاجي وعلبة الهدية الزيتونية بالشعار الذهبي">
+  <div>
+    <h2>صناديق جاهزة للمناسبات</h2>
+    <p class="lead">مجموعات منسّقة في علبة تَذكار الزيتونية، مع شريط وبطاقة إهداء.</p>
+    <div class="blist" id="boxList"></div>
+  </div>
+</div></section>
+
+<section class="band corp" id="corporate"><div class="wrap">
+  <div>
+    <h2>للمؤسسات والجهات</h2>
+    <p class="lead">دروع تكريمية وشارات وهدايا مؤتمرات بشعار جهتكم، من التصميم حتى التسليم.</p>
+    <div class="services">
+      <div><h3>دروع تكريمية</h3><p>خشب الجوز والنحاس والكريستال، بحفر ليزر للشعار والإهداء.</p></div>
+      <div><h3>شارات العضد</h3><p>تطريز دقيق بخيوط ملوّنة أو ذهبية، بلاصق أو فيلكرو أو للخياطة.</p></div>
+      <div><h3>هدايا الوفود والمؤتمرات</h3><p>صناديق صدف ونحاسيات وأقلام محفورة، بتغليف يحمل شعاركم.</p></div>
+      <div><h3>ميداليات وأوسمة</h3><p>نحاس مطلي أو مؤكسد، مع علبة عرض وشهادة.</p></div>
+    </div>
+    <div class="steps">
+      <div><b>١</b>ترسلون الشعار والكمية</div>
+      <div><b>٢</b>نصمّم مسودة للموافقة</div>
+      <div><b>٣</b>نجهّز عيّنة أولى</div>
+      <div><b>٤</b>ننفّذ ونسلّم في الموعد</div>
+    </div>
+  </div>
+  <form class="quote" id="quote">
+    <h3>اطلب عرض سعر</h3>
+    <label for="qOrg">اسم الجهة<input id="qOrg" required placeholder="مثال: إدارة التأهيل والتدريب"></label>
+    <div class="two">
+      <label for="qType">نوع الطلب<select id="qType"><option>دروع تكريمية</option><option>شارات العضد</option><option>هدايا الوفود والمؤتمرات</option><option>ميداليات وأوسمة</option><option>أخرى</option></select></label>
+      <label for="qQty">الكمية<input id="qQty" type="number" min="1" value="50" inputmode="numeric"></label>
+    </div>
+    <label for="qDate">موعد التسليم المطلوب<input id="qDate" type="date"></label>
+    <label for="qNote">تفاصيل<textarea id="qNote" placeholder="المقاس، الخامة، نص الإهداء…"></textarea></label>
+    <a class="btn olive" id="qSend" href="#">إرسال الطلب عبر واتساب</a>
+    <p style="font-size:12.5px;color:#6b6355">يفتح واتساب برسالة جاهزة، وأرفقوا ملف الشعار في المحادثة.</p>
+  </form>
+</div></section>
+
+<section class="band" id="story"><div class="wrap story">
+  <img src="a/courtyard.jpg" alt="فناء دمشقي وياسمين على جدار من الحجر">
+  <div>
+    <h2>لماذا تَذكار؟</h2>
+    <p>في البيوت الدمشقية، يتسلّق الياسمين الجدران ويبقى عطره في الذاكرة. من هنا جاء اسمنا: هدية تُفرِح اليوم، وتبقى ذكرى في كل يوم.</p>
+    <p>نعمل مع حِرَفيين في ورش الصدف والنحاس والنسيج والتطريز، ونختار كل قطعة بعناية، ثم نغلّفها بهويتنا: ورق عاجي، شريط زيتوني، وختم الياسمينة الذهبي.</p>
+    <button class="btn olive film" type="button" id="playFilm2">شاهد الفيلم</button>
+  </div>
+</div></section>
+
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><img src="a/logo-light.png" alt="تَذكار"><p style="margin-top:12px">هدايا دمشقية. هديّةُ اليوم، وذكرى في كلّ يوم.</p></div>
+  <div><h3>تواصل</h3><ul><li>واتساب: <span dir="ltr" id="waText">+963 900 000 000</span></li><li>دمشق، سوريا</li><li>يومياً من 10 صباحاً حتى 8 مساءً</li></ul></div>
+  <div><h3>تصفّح</h3><ul><li><a href="#catalog">المجموعات</a></li><li><a href="#boxes">صناديق المناسبات</a></li><li><a href="#corporate">المؤسسات والدروع</a></li><li><a href="#" data-bot-open>اسأل مساعد تَذكار</a></li><li id="teamLink" hidden><a href="#team">لوحة الفريق</a></li></ul></div>
+  <p class="sample">رقم التواصل والعنوان والأسعار نموذجية إلى حين اعتماد البيانات الفعلية.</p>
+</div></footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="قائمة الطلب">
+  <div class="top"><h3>قائمة الطلب</h3><button class="x" type="button" id="closeCart" aria-label="إغلاق">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="total"><span>المجموع التقريبي</span><span id="sum">$0</span></div>
+  <label for="cName">الاسم<input id="cName" autocomplete="name"></label>
+  <label for="cGift" style="margin-top:8px">نص الإهداء (يُكتب على البطاقة)<textarea id="cGift" placeholder="مثال: إلى أمي، ياسمينة بيتنا."></textarea></label>
+  <a class="btn gold" id="send" href="#" style="margin-top:12px">إرسال الطلب عبر واتساب</a>
+</aside>
+
+<button class="botbtn" type="button" id="botBtn" aria-label="مساعد تَذكار"><span class="orb"><img src="a/jasmine.png" alt=""></span><span class="hint">محتار بالهدية؟ اسألني</span></button>
+<section class="bot" id="bot" hidden aria-label="مساعد تَذكار">
+  <div class="bh"><img src="a/jasmine.png" alt=""><div><b>مساعد تَذكار</b><small>يقترح الهدية ويجيب عن أسئلتك</small></div><button class="x" type="button" id="botClose" aria-label="إغلاق">×</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="bf" id="botForm"><input id="botIn" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="سؤالك"><button class="btn olive" type="submit">إرسال</button></form>
+</section>
+
+<section class="adm" id="adm" hidden aria-label="لوحة فريق تَذكار">
+  <div class="ah">
+    <div class="r1"><img src="a/logo-light.png" alt="تَذكار"><h2>لوحة الفريق</h2><span class="role" id="aRole"></span><button class="btn ghost back" type="button" id="aBack">العودة إلى الموقع</button></div>
+    <div class="tabs" role="tablist" id="aTabs">
+      <button type="button" role="tab" data-t="orders" aria-selected="true">الطلبات</button>
+      <button type="button" role="tab" data-t="corp" aria-selected="false">طلبات المؤسسات</button>
+      <button type="button" role="tab" data-t="products" aria-selected="false">المنتجات والأسعار</button>
+      <button type="button" role="tab" data-t="settings" aria-selected="false" id="tabSet" hidden>الإعدادات</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="kpis" id="kpis"></div>
+    <div id="aPane"></div>
+  </div>
+</section>
+
+<dialog class="ed" id="oDlg"><form id="oForm" method="dialog">
+  <div class="hd"><h3 id="oTitle">طلب جديد</h3><button class="x" type="button" data-dclose aria-label="إغلاق">×</button></div>
+  <div class="paste" id="oPaste"><label for="oMsg">الصق رسالة الطلب كما وصلت على واتساب<textarea id="oMsg" placeholder="مرحباً تَذكار،&#10;أرغب بطلب:&#10;• 2 × صندوق موزاييك دمشقي ($170)…"></textarea></label><button class="btn ghost mini" type="button" id="oParse">املأ الحقول من الرسالة</button></div>
+  <div class="two"><label for="oName">اسم العميل<input id="oName" required></label><label for="oPhone">الهاتف<input id="oPhone" inputmode="tel" dir="ltr"></label></div>
+  <div class="three"><label for="oStatus">الحالة<select id="oStatus"></select></label><label for="oChan">المصدر<select id="oChan"><option>واتساب</option><option>هاتف</option><option>المحل</option><option>إنستغرام</option></select></label><label for="oDue">موعد التسليم<input id="oDue" type="date"></label></div>
+  <label for="oItems">الأصناف (سطر لكل صنف: الكمية × الاسم ($المبلغ))<textarea id="oItems" placeholder="2 × قلم فاخر محفور ($70)"></textarea></label>
+  <div class="two"><label for="oTotal">المجموع ($)<input id="oTotal" type="number" min="0" step="0.5" inputmode="decimal"></label><label for="oPaid">المدفوع ($)<input id="oPaid" type="number" min="0" step="0.5" inputmode="decimal"></label></div>
+  <label for="oGift">نص الإهداء<textarea id="oGift"></textarea></label>
+  <label for="oNotes">ملاحظات الفريق<textarea id="oNotes" placeholder="الحفر، التغليف، العنوان…"></textarea></label>
+  <p class="meta" id="oMeta"></p><p class="err" id="oErr" hidden></p>
+  <div class="acts"><button class="btn olive" type="submit" id="oSave">حفظ</button><a class="btn ghost" id="oWa" target="_blank" rel="noopener" hidden>مراسلة العميل</a><button class="btn del" type="button" id="oDel" hidden>حذف</button></div>
+</form></dialog>
+
+<dialog class="ed" id="cDlg"><form id="cForm" method="dialog">
+  <div class="hd"><h3 id="cTitle">طلب مؤسسة جديد</h3><button class="x" type="button" data-dclose aria-label="إغلاق">×</button></div>
+  <div class="paste" id="cPaste"><label for="cMsg">الصق رسالة عرض السعر كما وصلت على واتساب<textarea id="cMsg" placeholder="طلب عرض سعر للمؤسسات:&#10;الجهة: …&#10;النوع: …"></textarea></label><button class="btn ghost mini" type="button" id="cParse">املأ الحقول من الرسالة</button></div>
+  <div class="two"><label for="cOrg">الجهة<input id="cOrg" required></label><label for="cContact">جهة الاتصال والهاتف<input id="cContact"></label></div>
+  <div class="three"><label for="cType">النوع<select id="cType"><option>دروع تكريمية</option><option>شارات العضد</option><option>هدايا الوفود والمؤتمرات</option><option>ميداليات وأوسمة</option><option>أخرى</option></select></label><label for="cQty">الكمية<input id="cQty" type="number" min="1" inputmode="numeric"></label><label for="cDue">موعد التسليم<input id="cDue" type="date"></label></div>
+  <div class="two"><label for="cStage">المرحلة<select id="cStage"></select></label><label for="cPrice">قيمة العرض ($)<input id="cPrice" type="number" min="0" step="1" inputmode="decimal"></label></div>
+  <label for="cNotes">التفاصيل والملاحظات<textarea id="cNotes"></textarea></label>
+  <p class="meta" id="cMeta"></p><p class="err" id="cErr" hidden></p>
+  <div class="acts"><button class="btn olive" type="submit">حفظ</button><button class="btn del" type="button" id="cDel" hidden>حذف</button></div>
+</form></dialog>
+
+<dialog class="ed" id="pDlg"><form id="pForm" method="dialog">
+  <div class="hd"><h3 id="pTitle">منتج جديد</h3><button class="x" type="button" data-dclose aria-label="إغلاق">×</button></div>
+  <label for="pName">اسم المنتج<input id="pName" required></label>
+  <label for="pDesc">الوصف<textarea id="pDesc"></textarea></label>
+  <div class="three"><label for="pCat">القسم<select id="pCat"></select></label><label for="pPrice">السعر ($)<input id="pPrice" type="number" min="0" step="0.5" required inputmode="decimal"></label><label for="pUnit">الوحدة (اختياري)<input id="pUnit" placeholder="للقطعة"></label></div>
+  <div class="imgrow"><div class="th" id="pThumb"></div><label for="pImgSel" style="flex:1">الصورة<select id="pImgSel"></select></label><label class="btn ghost mini" id="pUpWrap" hidden>رفع صورة<input type="file" id="pUp" accept="image/*" hidden></label></div>
+  <div class="two"><label for="pOrder">الترتيب في الكتالوج<input id="pOrder" type="number" step="1" inputmode="numeric"></label><label class="sw" style="align-self:end;min-height:46px"><input type="checkbox" id="pActive" checked> ظاهر في الموقع</label></div>
+  <p class="err" id="pErr" hidden></p>
+  <div class="acts"><button class="btn olive" type="submit">حفظ</button><button class="btn del" type="button" id="pDel" hidden>حذف</button></div>
+</form></dialog>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<dialog id="filmDlg"><button class="x" type="button" id="closeFilm" aria-label="إغلاق">×</button><video id="film" src="a/film.mp4" controls playsinline preload="none" poster="a/hero.jpg"></video></dialog>
+</div>
+
+<script>
+{
+let WA_NUMBER = ''; // ضع رقم واتساب هنا بالصيغة الدولية بدون + مثل 9639XXXXXXXX
+const waLink = t => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+const CATS = [['all','الكل'],['mosaic','صدف وموزاييك'],['brass','نحاسيات'],['textile','بروكار وتطريز'],['pens','أقلام فاخرة'],['perfume','عطور الشام'],['shields','دروع تكريمية'],['patches','شارات العضد']];
+const CRAFTS = [['inlay','تطعيم الصدف','قطع صدف صغيرة تُرصّ في خشب الجوز، قطعةً قطعة.'],['brass','الحفر على النحاس','نقش بالإزميل والمطرقة يبقى لمعانه سنوات.'],['brocade','البروكار الدمشقي','حرير يُنسج على النول بخيوط الذهب.'],['embroidery','التطريز الأغباني','غرزة بعد غرزة، حتى تكتمل الزهرة.']];
+const SAMPLE = [
+ {id:1,c:'mosaic',n:'صندوق موزاييك دمشقي',d:'خشب جوز مطعّم بالصدف، 22×15 سم، مبطّن بالمخمل.',p:85,img:'box.jpg'},
+ {id:2,c:'mosaic',n:'علبة الياسمينة',d:'علبة مجوهرات صغيرة بياسمينة صدف على الغطاء.',p:60,img:'inlay.jpg'},
+ {id:3,c:'mosaic',n:'إطار مرآة مطعّم',d:'مرآة جدارية بإطار موزاييك هندسي، 40 سم.',p:95,art:'frame'},
+ {id:4,c:'brass',n:'صحن نحاس محفور',d:'صحن 25 سم محفور يدوياً بزهرة الياسمين.',p:70,img:'brass.jpg'},
+ {id:5,c:'brass',n:'فانوس نحاسي مخرّم',d:'فانوس بزخارف مخرّمة ينثر الضوء على الجدران.',p:55,art:'lantern'},
+ {id:6,c:'brass',n:'ميدالية نحاسية بالاسم',d:'ميدالية مفاتيح من النحاس بحفر الاسم أو التاريخ.',p:12,art:'medal'},
+ {id:7,c:'textile',n:'شال بروكار',d:'حرير دمشقي زيتوني بزهور ذهبية، 180×60 سم.',p:75,img:'brocade.jpg'},
+ {id:8,c:'textile',n:'لوحة تطريز ذهبي',d:'ياسمينة مطرّزة بخيط الذهب في إطار خشبي دائري.',p:65,img:'embroidery.jpg'},
+ {id:9,c:'textile',n:'محفظة بروكار',d:'محفظة يد مبطّنة بسحّاب نحاسي.',p:28,art:'pouch'},
+ {id:10,c:'pens',n:'قلم فاخر محفور',d:'قلم معدني بحفر الاسم، في علبة تَذكار.',p:35,art:'pen'},
+ {id:11,c:'pens',n:'طقم قلم ومحفظة جلد',d:'قلم حبر سائل مع حافظة جلد طبيعي.',p:55,art:'penset'},
+ {id:12,c:'pens',n:'طقم الخطّاط',d:'قلم قصب وحبر عربي ودواة نحاسية صغيرة.',p:30,art:'qalam'},
+ {id:13,c:'perfume',n:'دهن العود الدمشقي',d:'زيت عطري مركّز، 12 مل، في قارورة زجاج منقوش.',p:45,art:'oud'},
+ {id:14,c:'perfume',n:'عطر الياسمين الشامي',d:'عطر بخلاصة ياسمين الشام، 50 مل.',p:38,art:'bottle'},
+ {id:15,c:'perfume',n:'ماء الورد الدمشقي',d:'ماء ورد مقطّر من الورد الجوري، 250 مل.',p:15,art:'rose'},
+ {id:16,c:'shields',n:'درع خشب ونحاس',d:'خشب جوز ولوحة نحاس بحفر ليزر للشعار والإهداء.',p:60,art:'shield'},
+ {id:17,c:'shields',n:'درع كريستال',d:'كريستال بحفر ليزر ثلاثي الأبعاد مع قاعدة سوداء.',p:50,art:'crystal'},
+ {id:18,c:'shields',n:'لوحة تكريم بالخط العربي',d:'نص التكريم بخط يدوي في إطار ذهبي.',p:40,art:'frame'},
+ {id:19,c:'patches',n:'شارة عضد مطرّزة',d:'تطريز بشعار الجهة، 8 سم، فيلكرو أو للخياطة.',p:4,unit:'للقطعة',art:'patch'},
+ {id:20,c:'patches',n:'شارة معدنية بالشعار',d:'شارة صدر أو عضد من المعدن المطلي بالمينا.',p:3,unit:'للقطعة',art:'badge'}
+];
+const BOXES = [
+ {id:101,c:'box',n:'صندوق «ياسمينة» للأعراس',d:'صندوق صدف، عطر الياسمين الشامي، وبطاقة إهداء بخط اليد.',p:150},
+ {id:102,c:'box',n:'صندوق التخرّج',d:'قلم فاخر محفور بالاسم، ميدالية نحاسية، وبطاقة تهنئة.',p:60},
+ {id:103,c:'box',n:'صندوق ضيافة الشام',d:'فانوس نحاسي، ماء الورد الدمشقي، ومحفظة بروكار. لرمضان والأعياد.',p:110}
+];
+let P = SAMPLE.slice(), BOXL = BOXES.slice();
+let ALL = [...P, ...BOXL];
+
+// gold line illustrations for items without photos
+const G = 'var(--gold)', O = '#303D30';
+const ART = {
+ pen:`<rect x="40" y="70" width="120" height="12" rx="6" fill="${O}"/><path d="M160 70l18 6-18 6z" fill="${G}"/><rect x="60" y="70" width="6" height="12" fill="${G}"/><path d="M48 66h40" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`,
+ penset:`<rect x="60" y="40" width="80" height="80" rx="8" fill="#6b4a2e"/><rect x="66" y="46" width="68" height="68" rx="6" fill="none" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="30" y="74" width="140" height="10" rx="5" fill="${O}" transform="rotate(-20 100 79)"/><path d="M162 54l14 -2-10 10z" fill="${G}"/>`,
+ qalam:`<path d="M60 120L140 30" stroke="#a98450" stroke-width="9" stroke-linecap="round"/><path d="M136 34l10-14 2 10z" fill="${O}"/><ellipse cx="145" cy="112" rx="22" ry="10" fill="${G}"/><rect x="128" y="94" width="34" height="18" rx="4" fill="${G}"/><path d="M40 128c20-10 40 6 64-4" stroke="#1C1812" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ oud:`<rect x="86" y="44" width="28" height="16" rx="3" fill="${G}"/><path d="M78 62h44l8 60H70z" fill="#5a2d1e"/><path d="M84 78h32M82 94h36M80 110h40" stroke="${G}" stroke-width="1.5"/><path d="M92 30h16v14H92z" fill="${O}"/>`,
+ bottle:`<rect x="90" y="30" width="20" height="18" rx="3" fill="${G}"/><rect x="66" y="48" width="68" height="76" rx="14" fill="#e9efe0" stroke="${G}" stroke-width="2"/><image href="a/jasmine.png" x="84" y="70" width="32" height="30"/>`,
+ rose:`<path d="M94 26h12v22l14 14v60a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8V62l14-14z" fill="#f3d9dc" stroke="${G}" stroke-width="2"/><circle cx="100" cy="92" r="12" fill="#c9566b"/><path d="M100 104v14" stroke="${O}" stroke-width="2"/>`,
+ lantern:`<path d="M100 20v14" stroke="${G}" stroke-width="3"/><path d="M78 34h44l-6 14H84z" fill="${G}"/><path d="M80 48h40l10 56H70z" fill="#a87a2e"/><g fill="#ffe2a0"><circle cx="90" cy="66" r="3"/><circle cx="110" cy="66" r="3"/><circle cx="100" cy="78" r="3"/><circle cx="88" cy="90" r="3"/><circle cx="112" cy="90" r="3"/></g><path d="M68 104h64l-6 12H74z" fill="${G}"/>`,
+ medal:`<path d="M84 20l16 34 16-34" stroke="${O}" stroke-width="10" fill="none"/><circle cx="100" cy="86" r="34" fill="${G}"/><circle cx="100" cy="86" r="26" fill="none" stroke="#fff3d6" stroke-width="1.5"/><image href="a/jasmine.png" x="84" y="70" width="32" height="30"/>`,
+ frame:`<rect x="46" y="22" width="108" height="106" rx="4" fill="#5c3b22"/><rect x="56" y="32" width="88" height="86" fill="#f6efe0"/><path d="M50 26h100v98H50z" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="2 5"/><path d="M72 62h56M76 76h48M80 90h40" stroke="#1C1812" stroke-width="3" stroke-linecap="round"/>`,
+ pouch:`<path d="M48 58h104v56a10 10 0 0 1-10 10H58a10 10 0 0 1-10-10z" fill="${O}"/><path d="M48 58h104" stroke="${G}" stroke-width="4"/><g fill="${G}" opacity=".85"><circle cx="72" cy="84" r="5"/><circle cx="100" cy="100" r="5"/><circle cx="128" cy="84" r="5"/><circle cx="86" cy="110" r="3"/><circle cx="114" cy="110" r="3"/></g><rect x="138" y="52" width="10" height="14" rx="2" fill="${G}"/>`,
+ shield:`<rect x="62" y="20" width="76" height="98" rx="6" fill="#5c3b22"/><rect x="72" y="32" width="56" height="52" rx="3" fill="${G}"/><image href="a/jasmine.png" x="86" y="42" width="28" height="26"/><path d="M78 96h44M84 106h32" stroke="${G}" stroke-width="3" stroke-linecap="round"/><rect x="52" y="118" width="96" height="12" rx="2" fill="#3b2614"/>`,
+ crystal:`<path d="M74 18h52l10 92H64z" fill="#dfeef1" stroke="#9cc2c9" stroke-width="2"/><path d="M84 30l-8 70" stroke="#fff" stroke-width="4" opacity=".7"/><image href="a/jasmine.png" x="86" y="48" width="28" height="26"/><rect x="58" y="110" width="84" height="18" rx="2" fill="#1C1812"/>`,
+ patch:`<path d="M100 22l42 16v40c0 26-20 42-42 50-22-8-42-24-42-50V38z" fill="${O}" stroke="${G}" stroke-width="5"/><path d="M100 30l34 13v35c0 21-16 34-34 41-18-7-34-20-34-41V43z" fill="none" stroke="#e8dcc1" stroke-width="1.5" stroke-dasharray="3 3"/><image href="a/jasmine.png" x="82" y="56" width="36" height="34"/>`,
+ badge:`<circle cx="100" cy="74" r="44" fill="${G}"/><circle cx="100" cy="74" r="36" fill="${O}"/><path d="M100 46l8 18 20 2-15 13 5 19-18-10-18 10 5-19-15-13 20-2z" fill="${G}"/>`
+};
+const imgSrc = it => it.asset ? '/_blob/' + encodeURIComponent(it.asset) : it.img ? 'a/' + encodeURIComponent(it.img) : it.c === 'box' ? 'a/bag.jpg' : '';
+const pic = it => imgSrc(it) ? `<img src="${imgSrc(it)}" alt="${esc(it.n)}" loading="lazy">`
+  : `<svg viewBox="0 0 200 150" role="img" aria-label="${esc(it.n)}"><rect width="200" height="150" fill="var(--sage)"/><circle cx="100" cy="75" r="62" fill="color-mix(in srgb,var(--bg) 55%,transparent)"/>${ART[it.art]||'<image href="a/jasmine.png" x="76" y="52" width="48" height="46"/>'}</svg>`;
+const money = (p, unit) => `$${p}${unit ? ` <small>${unit}</small>` : ''}`;
+
+$('craftList').innerHTML = CRAFTS.map(([img, t, d]) => `<article class="craft"><img src="a/${img}.jpg" alt="${t}" loading="lazy"><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+let cat = 'all';
+const renderChips = () => $('chips').innerHTML = CATS.map(([k, t]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('');
+const renderGrid = () => $('grid').innerHTML = P.filter(x => cat === 'all' || x.c === cat).map(x => `
+  <article class="card"><div class="pic">${pic(x)}</div><div class="body">
+    <span class="tag">${(CATS.find(c => c[0] === x.c) || ['', ''])[1]}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+    <div class="row"><span class="price">${money(x.p, x.unit)}</span><button class="btn olive add" type="button" data-add="${x.id}">أضف للطلب</button></div>
+  </div></article>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; renderChips(); renderGrid(); });
+renderChips(); renderGrid();
+
+const renderBoxes = () => $('boxList').innerHTML = BOXL.map(b => `<div class="bx"><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p><div class="side"><span class="price">${money(b.p)}</span><button class="btn olive add" type="button" data-add="${b.id}">أضف للطلب</button></div></div>`).join('');
+renderBoxes();
+
+// cart
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('tazkar-cart') || '{}') || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem('tazkar-cart', JSON.stringify(cart)); } catch (e) {} };
+const byId = id => ALL.find(x => x.id == id);
+function renderCart() {
+  const ids = Object.keys(cart).filter(id => cart[id] > 0 && byId(id));
+  const n = ids.reduce((s, id) => s + cart[id], 0);
+  $('count').textContent = n;
+  const sum = ids.reduce((s, id) => s + cart[id] * byId(id).p, 0);
+  $('sum').textContent = '$' + sum.toLocaleString('en');
+  $('items').innerHTML = ids.length ? ids.map(id => { const x = byId(id); return `<div class="it"><b>${esc(x.n)}</b><span class="price">$${x.p * cart[id]}</span>
+    <div class="q"><button type="button" data-inc="${id}" aria-label="زيادة">+</button><span>${cart[id]}</span><button type="button" data-dec="${id}" aria-label="إنقاص">−</button></div></div>`; }).join('')
+    : `<div class="empty"><img src="a/jasmine.png" alt="">قائمة الطلب فارغة.<br>أضف هدية من المجموعات.</div>`;
+  const lines = ids.map(id => `• ${cart[id]} × ${byId(id).n} ($${byId(id).p * cart[id]})`).join('\n');
+  const name = $('cName').value.trim(), gift = $('cGift').value.trim();
+  const msg = `مرحباً تَذكار،\nأرغب بطلب:\n${lines || '—'}\nالمجموع التقريبي: $${sum}` + (gift ? `\nنص الإهداء: ${gift}` : '') + (name ? `\nالاسم: ${name}` : '');
+  $('send').href = waLink(msg);
+  $('send').style.opacity = ids.length ? 1 : .5;
+  save();
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'), i = e.target.closest('[data-inc]'), d = e.target.closest('[data-dec]');
+  if (a) { const id = a.dataset.add; cart[id] = (cart[id] || 0) + 1; renderCart(); a.textContent = 'أُضيفت ✓'; setTimeout(() => a.textContent = 'أضف للطلب', 1300); }
+  if (i) { cart[i.dataset.inc]++; renderCart(); }
+  if (d) { cart[d.dataset.dec]--; if (cart[d.dataset.dec] <= 0) delete cart[d.dataset.dec]; renderCart(); }
+});
+['cName', 'cGift'].forEach(id => $(id).addEventListener('input', renderCart));
+const openCart = v => { $('drawer').classList.toggle('open', v); $('scrim').hidden = !v; };
+$('openCart').onclick = () => openCart(true);
+$('closeCart').onclick = $('scrim').onclick = () => openCart(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+renderCart();
+
+const renderWA = () => { $('waTop').href = waLink('مرحباً تَذكار، أودّ الاستفسار عن هدية.'); if (WA_NUMBER) $('waText').textContent = '+' + WA_NUMBER; };
+renderWA();
+
+// corporate quote
+function renderQuote() {
+  const msg = `مرحباً تَذكار،\nطلب عرض سعر للمؤسسات:\nالجهة: ${$('qOrg').value.trim() || '—'}\nالنوع: ${$('qType').value}\nالكمية: ${$('qQty').value}\nموعد التسليم: ${$('qDate').value || 'مرن'}\nالتفاصيل: ${$('qNote').value.trim() || '—'}`;
+  $('qSend').href = waLink(msg);
+}
+['qOrg', 'qType', 'qQty', 'qDate', 'qNote'].forEach(id => $(id).addEventListener('input', renderQuote));
+$('quote').addEventListener('submit', e => e.preventDefault());
+renderQuote();
+
+// film dialog
+const dlg = $('filmDlg'), film = $('film');
+const play = () => { try { dlg.showModal(); film.play().catch(() => {}); } catch (e) {} };
+$('playFilm').onclick = play; $('playFilm2').onclick = play;
+$('closeFilm').onclick = () => { film.pause(); dlg.close(); };
+dlg.addEventListener('close', () => film.pause());
+// ---- gift assistant ----
+const FAQ = [
+ {q:'ساعدني أختار هدية', k:['اختار','أختار','اقترح','هدية لـ','ماذا أهدي','شو بهدي'], gift:true},
+ {q:'كيف أطلب؟', k:['اطلب','أطلب','طلب','شراء','اشتري'], a:'أضف الهدايا إلى «قائمة الطلب»، واكتب نص الإهداء، ثم اضغط «إرسال الطلب عبر واتساب». نؤكد معك التفاصيل والسعر النهائي وموعد التسليم.'},
+ {q:'هل يمكن حفر اسم أو إهداء؟', k:['حفر','اسم','نقش','ليزر','إهداء','اهداء'], a:'نعم، نحفر الاسم أو الإهداء على الأقلام والنحاسيات والدروع وأغطية الصناديق. اكتب النص في خانة الإهداء داخل قائمة الطلب.'},
+ {q:'كم تستغرق الطلبات؟', k:['مدة','متى','يوم','أيام','وقت','تستغرق'], a:'الهدايا الجاهزة من يوم إلى ثلاثة أيام. الطلبات المحفورة وطلبات المؤسسات حسب الكمية، ونحدد الموعد معك قبل البدء.'},
+ {q:'هل التغليف مشمول؟', k:['تغليف','علبة','بطاقة','كيس'], a:'كل هدية تصل في تغليف تَذكار: ورق عاجي وشريط زيتوني وختم الياسمينة، مع بطاقة إهداء بخط اليد، دون تكلفة إضافية.'},
+ {q:'هل توصلون الطلبات؟', k:['توصيل','شحن','توصلون','محافظة','خارج'], a:'نوصل داخل دمشق، ونشحن إلى المحافظات وخارج سوريا بالاتفاق.'},
+ {q:'طلبات المؤسسات والدروع', k:['مؤسسة','جهة','درع','دروع','شارة','شارات','عضد','كمية','شركة'], a:'نصمم الدروع وشارات العضد وهدايا الوفود بشعار جهتكم. شارات العضد من 50 قطعة، والدروع من قطعة واحدة. <a href="#corporate" data-close>املأ نموذج عرض السعر</a>.'},
+ {q:'كيف يتم الدفع؟', k:['دفع','سعر','تحويل','نقدا','كاش'], a:'نتفق على طريقة الدفع عند تأكيد الطلب عبر واتساب. الأسعار المعروضة تقريبية حالياً.'}
+];
+const WHO = [['family','أم أو أب'],['friend','صديق أو صديقة'],['work','زميل أو مدير'],['wedding','عروسان'],['grad','خرّيج'],['official','جهة أو ضيف رسمي']];
+const BUDGET = [['low','أقل من 30$',0,30],['mid','من 30 إلى 80$',30,80],['high','أكثر من 80$',80,1e9]];
+const FIT = {family:[2,14,8,1,4,15,5],friend:[14,9,6,12,7,4,2],work:[10,11,4,5,13,1],wedding:[101,1,14,2,3,8],grad:[102,10,6,11,12],official:[16,17,18,1,4,11]};
+let flow = null;
+const msgs = $('msgs');
+const say = (html, who = 'b') => { const d = document.createElement('div'); d.className = 'm ' + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
+const sugs = list => { const d = document.createElement('div'); d.className = 'sugs'; d.innerHTML = list.map(([v, t]) => `<button class="sug" type="button" data-s="${esc(v)}">${esc(t)}</button>`).join(''); msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
+const menu = (skip) => sugs(FAQ.filter(f => f.q !== skip).map(f => ['q:' + f.q, f.q]));
+function recommend(who, b) {
+  const [, , lo, hi] = BUDGET.find(x => x[0] === b);
+  let ids = FIT[who].filter(id => byId(id)).filter(id => { const p = byId(id).p; return p >= lo && p < hi; });
+  if (!ids.length) ids = FIT[who].filter(id => byId(id)).sort((x, y) => Math.abs(byId(x).p - lo) - Math.abs(byId(y).p - lo));
+  say('هذه اقتراحاتي، ويمكنك إضافتها مباشرة إلى قائمة الطلب:');
+  ids.slice(0, 3).forEach(id => { const x = byId(id); const d = document.createElement('div'); d.className = 'rec';
+    d.innerHTML = `<div class="ph">${x.c === 'box' ? '<img src="a/bag.jpg" alt="">' : pic(x)}</div><div><b>${esc(x.n)}</b><span>$${x.p}${x.unit ? ' ' + x.unit : ''}</span></div><button class="btn olive add" type="button" data-add="${x.id}">أضف للطلب</button>`;
+    msgs.appendChild(d); });
+  say('لا تنسَ كتابة نص الإهداء في قائمة الطلب، ونكتبه لك على البطاقة بخط اليد.');
+  flow = null; menu('ساعدني أختار هدية');
+}
+function handle(v, label) {
+  if (label) say(esc(label), 'u');
+  if (v.startsWith('who:')) { flow = {who: v.slice(4)}; say('وما الميزانية التقريبية؟'); sugs(BUDGET.map(b => ['bud:' + b[0], b[1]])); return; }
+  if (v.startsWith('bud:') && flow) { recommend(flow.who, v.slice(4)); return; }
+  const f = v.startsWith('q:') ? FAQ.find(x => x.q === v.slice(2)) : FAQ.find(x => x.k.some(k => v.includes(k)));
+  if (f && f.gift) { say('بكل سرور. لمن الهدية؟'); sugs(WHO.map(w => ['who:' + w[0], w[1]])); return; }
+  if (f) { say(f.a); menu(f.q); return; }
+  say(`لم أجد إجابة دقيقة لسؤالك. <a href="${waLink('مرحباً تَذكار، عندي سؤال: ' + v)}">اسألنا مباشرة عبر واتساب</a>، أو اختر من الأسئلة:`);
+  menu();
+}
+msgs.addEventListener('click', e => {
+  const s = e.target.closest('[data-s]'); if (s) { handle(s.dataset.s, s.textContent); return; }
+  if (e.target.closest('[data-close]')) openBot(false);
+});
+$('botForm').addEventListener('submit', e => { e.preventDefault(); const v = $('botIn').value.trim(); if (!v) return; $('botIn').value = ''; say(esc(v), 'u'); handle(v); });
+let started = false;
+function openBot(v) {
+  $('bot').hidden = !v; $('botBtn').hidden = v;
+  if (v && !started) { started = true; say('أهلاً بك في تَذكار. أنا هنا لأساعدك في اختيار الهدية، أو للإجابة عن أسئلتك. بماذا أبدأ؟'); menu(); }
+  if (v) $('botIn').focus({preventScroll: true});
+}
+$('botBtn').onclick = () => openBot(true);
+$('botClose').onclick = () => openBot(false);
+document.querySelectorAll('[data-bot-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openBot(true); }));
+$('openCart').addEventListener('click', () => openBot(false));
+
+// ---- shared data: live catalog + team dashboard ----
+const OST = [['new','جديد'],['confirmed','مؤكد'],['making','قيد التجهيز'],['ready','جاهز للتسليم'],['delivered','تم التسليم'],['cancelled','ملغى']];
+const CST = [['quote','طلب سعر'],['design','مسودة تصميم'],['approval','بانتظار الموافقة'],['sample','عيّنة'],['making','تنفيذ'],['done','تم التسليم'],['lost','لم يتم']];
+const PCATS = [...CATS.filter(c => c[0] !== 'all'), ['box','صناديق المناسبات']];
+const IMGS = [['','رسم ذهبي (بدون صورة)'],['box.jpg','صندوق الصدف'],['inlay.jpg','تطعيم الصدف'],['brass.jpg','النحاس المحفور'],['brocade.jpg','البروكار'],['embroidery.jpg','التطريز'],['bag.jpg','علبة وكيس تَذكار']];
+const usd = n => '$' + (Math.round((+n || 0) * 100) / 100).toLocaleString('en');
+const lbl = (list, k) => (list.find(x => x[0] === k) || [k, k])[1];
+const today = () => new Date().toISOString().slice(0, 10);
+let db = null, me = null, myId = null, canW = false, isAdmin = false;
+let D = {products: null, orders: null, corp: null};
+let tab = 'orders', showOff = false, pq = '', pc = 'all';
+
+const toast = t => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 2600); };
+const docsOf = snap => snap.docs.map(d => ({...d.data(), id: d.id}));
+
+function applyProducts(list) {
+  const act = list.filter(x => x.active !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  P = act.filter(x => x.c !== 'box'); BOXL = act.filter(x => x.c === 'box'); ALL = [...P, ...BOXL];
+  renderGrid(); renderBoxes(); renderCart();
+}
+
+(async () => {
+  try {
+    if (!window.claude || !claude.use) return;
+    const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
+    db = d; me = u;
+    if (me) {
+      isAdmin = !!(await me.canEdit());
+      const w = await me.can('data.write');
+      canW = isAdmin || w === true;
+      try { myId = await me.id(); } catch (e) {}
+    }
+    if (!db) return;
+    db.collection('products').onSnapshot(s => {
+      if (s.empty && s.metadata && s.metadata.fromCache) return;
+      D.products = docsOf(s); applyProducts(D.products); if (!$('adm').hidden) renderAdm();
+    }, () => {});
+    db.doc('settings/site').onSnapshot(s => {
+      if (!s.exists) return;
+      const w = String((s.data() || {}).wa || '').replace(/\D/g, '');
+      if (w) { WA_NUMBER = w; renderWA(); renderCart(); renderQuote(); }
+      if (!$('adm').hidden && tab === 'settings') renderAdm();
+    }, () => {});
+    if (canW) {
+      $('teamBtn').hidden = false; $('teamLink').hidden = false;
+      if (location.hash === '#team') openAdm(true);
+    }
+  } catch (e) {}
+})();
+
+let subbed = false, loadT = null, loadFail = false;
+function subscribeTeam() {
+  if (subbed || !db) return; subbed = true;
+  loadT = setTimeout(() => { if (!D.orders || !D.corp) { loadFail = true; renderAdm(); } }, 10000);
+  const done = () => { if (D.orders && D.corp) clearTimeout(loadT); };
+  db.collection('orders').onSnapshot(s => { D.orders = docsOf(s); done(); loadFail = false; renderAdm(); }, e => { clearTimeout(loadT); loadFail = true; renderAdm(); });
+  db.collection('corp').onSnapshot(s => { D.corp = docsOf(s); done(); loadFail = false; renderAdm(); }, e => { clearTimeout(loadT); loadFail = true; renderAdm(); });
+}
+
+function openAdm(v) {
+  $('adm').hidden = !v;
+  document.documentElement.style.overflow = v ? 'hidden' : '';
+  if (v) { $('aRole').textContent = isAdmin ? 'مدير: كل الصلاحيات' : 'فريق الطلبات'; $('tabSet').hidden = !isAdmin; openBot(false); openCart(false); subscribeTeam(); renderAdm(); }
+  try { history.replaceState(null, '', v ? '#team' : location.pathname + location.search); } catch (e) {}
+}
+$('teamBtn').onclick = () => openAdm(true);
+$('teamLink').addEventListener('click', e => { e.preventDefault(); openAdm(true); });
+$('aBack').onclick = () => openAdm(false);
+$('aTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t;
+  $('aTabs').querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', x === b));
+  renderAdm();
+});
+
+// ---- render ----
+function dueTag(due, closed) {
+  if (!due || closed) return due ? `<span class="due">${esc(due)}</span>` : '';
+  const days = Math.round((new Date(due) - new Date(today())) / 864e5);
+  if (days < 0) return `<span class="due late">متأخر ${-days} يوم</span>`;
+  if (days <= 2) return `<span class="due soon">${days === 0 ? 'التسليم اليوم' : days === 1 ? 'التسليم غداً' : 'خلال يومين'}</span>`;
+  return `<span class="due">${esc(due)}</span>`;
+}
+function renderKpis() {
+  const o = D.orders || [], c = D.corp || [];
+  const m = today().slice(0, 7);
+  const rev = o.filter(x => !['new', 'cancelled'].includes(x.status) && new Date(x.created || 0).toISOString().slice(0, 7) === m).reduce((s, x) => s + (+x.total || 0), 0);
+  const cOpen = c.filter(x => !['done', 'lost'].includes(x.stage));
+  const k = [
+    ['طلبات جديدة', o.filter(x => x.status === 'new').length, true],
+    ['قيد التجهيز', o.filter(x => ['confirmed', 'making'].includes(x.status)).length],
+    ['جاهزة للتسليم', o.filter(x => x.status === 'ready').length],
+    ['مبيعات هذا الشهر', usd(rev)],
+    ['طلبات مؤسسات مفتوحة', cOpen.length]
+  ];
+  $('kpis').innerHTML = k.map(([t, v, hot]) => `<div class="kpi${hot && v ? ' hot' : ''}"><span>${t}</span><b>${D.orders ? v : '…'}</b></div>`).join('');
+}
+const stateBox = () => loadFail ? `<div class="empty2">تعذّر تحميل بيانات الفريق الآن. تأكد من الاتصال ثم أعد فتح اللوحة.</div>` : `<div class="empty2">جارٍ التحميل…</div>`;
+
+function board(list, stages, key, kind) {
+  const cols = stages.filter(([k]) => showOff || !['cancelled', 'lost'].includes(k));
+  return `<div class="kb">${cols.map(([k, t], i) => {
+    const items = list.filter(x => (x[key] || stages[0][0]) === k).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (b.created || 0) - (a.created || 0));
+    const next = stages[stages.findIndex(s => s[0] === k) + 1];
+    const closed = ['delivered', 'cancelled', 'done', 'lost'].includes(k);
+    return `<div class="col"><h4>${t}<i>${items.length}</i></h4>${items.map(x => kind === 'o' ? `
+      <div class="oc"><button class="open" type="button" data-open="o:${esc(x.id)}">
+        <span class="t"><b>${esc(x.name || 'بدون اسم')}</b><span class="no">${esc(x.no || '')}</span></span>
+        <p>${esc((x.items || []).map(i => `${i.q} × ${i.n}`).join('، ') || x.notes || '—')}</p>${dueTag(x.due, closed)}</button>
+        <div class="f"><span class="price">${usd(x.total)}</span>${next && !closed ? `<button class="nx" type="button" data-move="o:${esc(x.id)}:${next[0]}">← ${next[1]}</button>` : ''}</div></div>` : `
+      <div class="oc"><button class="open" type="button" data-open="c:${esc(x.id)}">
+        <span class="t"><b>${esc(x.org || 'جهة')}</b><span class="no">${x.qty ? esc(x.qty) + ' قطعة' : ''}</span></span>
+        <p>${esc(x.type || '')}${x.notes ? ' · ' + esc(x.notes) : ''}</p>${dueTag(x.due, closed)}</button>
+        <div class="f"><span class="price">${x.price ? usd(x.price) : 'بلا عرض بعد'}</span>${next && !closed ? `<button class="nx" type="button" data-move="c:${esc(x.id)}:${next[0]}">← ${next[1]}</button>` : ''}</div></div>`).join('') || '<div class="none">لا شيء هنا</div>'}</div>`;
+  }).join('')}</div>`;
+}
+
+function renderAdm() {
+  if ($('adm').hidden) return;
+  renderKpis();
+  const pane = $('aPane');
+  const off = `<label class="ck"><input type="checkbox" id="showOff" ${showOff ? 'checked' : ''}> إظهار الملغاة</label>`;
+  if (tab === 'orders') {
+    if (!D.orders) { pane.innerHTML = stateBox(); return; }
+    pane.innerHTML = `<div class="bar"><h3>متابعة الطلبات</h3>${off}<button class="btn olive mini" type="button" data-new="o">+ طلب جديد</button></div>` +
+      (D.orders.length ? board(D.orders, OST, 'status', 'o') : `<div class="empty2"><img src="a/jasmine.png" alt="">لا طلبات بعد. عندما تصلكم رسالة طلب على واتساب، اضغطوا «طلب جديد» والصقوا الرسالة، فتُملأ الحقول وحدها.</div>`);
+  } else if (tab === 'corp') {
+    if (!D.corp) { pane.innerHTML = stateBox(); return; }
+    pane.innerHTML = `<div class="bar"><h3>طلبات المؤسسات والدروع</h3>${off}<button class="btn olive mini" type="button" data-new="c">+ طلب مؤسسة</button></div>` +
+      (D.corp.length ? board(D.corp, CST, 'stage', 'c') : `<div class="empty2"><img src="a/jasmine.png" alt="">لا طلبات مؤسسات بعد. الصقوا رسالة «طلب عرض سعر» القادمة من الموقع لتبدأ متابعتها من المسودة حتى التسليم.</div>`);
+  } else if (tab === 'products') {
+    const list = (D.products || []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .filter(x => (pc === 'all' || x.c === pc) && (!pq || (x.n + ' ' + (x.d || '')).includes(pq)));
+    pane.innerHTML = (isAdmin ? '' : `<p class="note2">تعديل المنتجات والأسعار للمدير فقط. يمكنك الاطلاع عليها هنا.</p>`) +
+      `<div class="bar"><h3>المنتجات والأسعار</h3><input type="search" id="pq" placeholder="بحث…" value="${esc(pq)}" aria-label="بحث في المنتجات"><select id="pc" aria-label="القسم">${[['all', 'كل الأقسام'], ...PCATS].map(([k, t]) => `<option value="${k}" ${k === pc ? 'selected' : ''}>${t}</option>`).join('')}</select>${isAdmin ? '<button class="btn olive mini" type="button" data-new="p">+ منتج جديد</button>' : ''}</div>` +
+      (!D.products ? stateBox() : list.length ? `<div class="ptable">${list.map(x => `
+        <div class="pr${x.active === false ? ' off' : ''}"><div class="th">${pic(x)}</div>
+          <div class="n"><b>${esc(x.n)}</b><small>${esc(x.d || '')}</small></div>
+          <small class="c">${esc(lbl(PCATS, x.c))}</small>
+          <span class="price">${money(esc(x.p), x.unit ? esc(x.unit) : '')}</span>
+          <label class="sw"><input type="checkbox" data-act="${esc(x.id)}" ${x.active !== false ? 'checked' : ''} ${isAdmin ? '' : 'disabled'}> ظاهر</label>
+          <span class="e">${isAdmin ? `<button class="btn ghost mini" type="button" data-open="p:${esc(x.id)}">تعديل</button>` : ''}</span></div>`).join('')}</div>`
+        : `<div class="empty2">لا منتجات تطابق البحث.</div>`);
+  } else if (tab === 'settings') {
+    pane.innerHTML = `<div class="set">
+      <section><h3>رقم واتساب للطلبات</h3><p>تصل إليه رسائل الطلب وعروض الأسعار من الموقع. اكتبه بالصيغة الدولية، مثل 9639XXXXXXXX.</p>
+        <div class="row"><input id="sWa" dir="ltr" inputmode="tel" value="${esc(WA_NUMBER)}" aria-label="رقم واتساب"><button class="btn olive mini" type="button" id="sWaSave">حفظ</button></div></section>
+      <section><h3>من يدخل اللوحة؟</h3><p>تُدار الصلاحيات من زر المشاركة أعلى الصفحة:</p>
+        <ul><li><b>Editor</b> = مدير: يعدّل المنتجات والأسعار والإعدادات، ويتابع كل الطلبات.</li><li><b>Contributor</b> = فريق الطلبات: يضيف الطلبات وطلبات المؤسسات ويحرّكها بين المراحل، ولا يعدّل الأسعار.</li><li><b>Viewer</b> أو الرابط العام = الزبائن: يتصفحون الموقع فقط، ويطلبون عبر واتساب.</li></ul></section></div>`;
+  }
+}
+
+// ---- interactions on the board ----
+$('adm').addEventListener('click', async e => {
+  const n = e.target.closest('[data-new]'), o = e.target.closest('[data-open]'), mv = e.target.closest('[data-move]');
+  if (n) ({o: () => editOrder(null), c: () => editCorp(null), p: () => editProduct(null)})[n.dataset.new]();
+  if (o) { const [k, id] = o.dataset.open.split(':'); ({o: () => editOrder(id), c: () => editCorp(id), p: () => editProduct(id)})[k](); }
+  if (mv) {
+    const [k, id, to] = mv.dataset.move.split(':'); mv.disabled = true;
+    try { await db.doc((k === 'o' ? 'orders/' : 'corp/') + id).update({[k === 'o' ? 'status' : 'stage']: to, updated: Date.now(), by: myId}); toast('نُقل إلى «' + lbl(k === 'o' ? OST : CST, to) + '»'); }
+    catch (err) { mv.disabled = false; toast('تعذّر الحفظ، حاول مجدداً'); }
+  }
+  if (e.target.id === 'sWaSave') {
+    const w = $('sWa').value.replace(/\D/g, '');
+    try { await db.doc('settings/site').set({wa: w}); toast('حُفظ رقم واتساب'); } catch (err) { toast('تعذّر الحفظ'); }
+  }
+});
+$('adm').addEventListener('change', async e => {
+  if (e.target.id === 'showOff') { showOff = e.target.checked; renderAdm(); }
+  if (e.target.id === 'pc') { pc = e.target.value; renderAdm(); }
+  const a = e.target.closest('[data-act]');
+  if (a) { a.disabled = true; try { await db.doc('products/' + a.dataset.act).update({active: a.checked}); toast(a.checked ? 'المنتج ظاهر في الموقع' : 'أُخفي المنتج من الموقع'); } catch (err) { a.checked = !a.checked; toast('تعذّر الحفظ'); } a.disabled = false; }
+});
+$('adm').addEventListener('input', e => { if (e.target.id === 'pq') { pq = e.target.value.trim(); const pos = e.target.selectionStart; renderAdm(); const q = $('pq'); q.focus(); q.setSelectionRange(pos, pos); } });
+
+// ---- message parsing (the site's own WhatsApp formats) ----
+const num = s => +String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g, '');
+function parseItems(t) {
+  return t.split('\n').map(l => l.trim().replace(/^[•\-*·]\s*/, '')).filter(Boolean).map(l => {
+    const m = l.match(/^([\d٠-٩]+)\s*[×xX*]\s*(.+?)\s*(?:\(\s*\$?\s*([\d٠-٩.,]+)\s*\$?\s*\))?$/);
+    if (!m) return {q: 1, n: l, p: 0};
+    const q = num(m[1]) || 1, line = m[3] ? num(m[3]) : 0;
+    return {q, n: m[2], p: line ? Math.round(line / q * 100) / 100 : 0};
+  });
+}
+const itemsText = items => (items || []).map(i => `${i.q} × ${i.n}${i.p ? ` ($${Math.round(i.q * i.p * 100) / 100})` : ''}`).join('\n');
+const field = (t, k) => { const m = t.match(new RegExp(k + '\\s*:\\s*(.+)')); return m ? m[1].trim() : ''; };
+function parseOrderMsg(t) {
+  const a = t.indexOf('أرغب بطلب'), b = t.search(/المجموع/);
+  const block = a >= 0 ? t.slice(t.indexOf('\n', a) + 1, b > a ? b : undefined) : t.split('\n').filter(l => /[×xX]/.test(l)).join('\n');
+  const gm = t.match(/نص الإهداء\s*:\s*([\s\S]*?)(?:\nالاسم\s*:|$)/);
+  return {items: parseItems(block).filter(i => i.n !== '—'), total: num(field(t, 'المجموع[^:\\n]*').replace(/[^\d٠-٩.,]/g, '')) || 0, gift: gm ? gm[1].trim() : '', name: field(t, 'الاسم')};
+}
+function parseCorpMsg(t) {
+  const d = field(t, 'موعد التسليم'), det = t.match(/التفاصيل\s*:\s*([\s\S]*)$/);
+  return {org: field(t, 'الجهة'), type: field(t, 'النوع'), qty: num(field(t, 'الكمية').replace(/[^\d٠-٩]/g, '')) || '', due: /^\d{4}-\d\d-\d\d$/.test(d) ? d : '', notes: det && det[1].trim() !== '—' ? det[1].trim() : ''};
+}
+
+// ---- dialogs ----
+document.querySelectorAll('dialog.ed').forEach(dl => {
+  dl.addEventListener('click', e => { if (e.target.closest('[data-dclose]') || e.target === dl) dl.close(); });
+});
+const opts = (sel, list, v) => { sel.innerHTML = list.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join(''); sel.value = v; };
+const showErr = (el, t) => { el.textContent = t; el.hidden = !t; };
+async function metaLine(el, x) {
+  el.textContent = '';
+  if (!x || !x.updated) return;
+  let who = '';
+  if (x.by && me) { try { const ps = await me.profiles([x.by]); who = (ps[x.by] && ps[x.by].name) || ''; } catch (e) {} }
+  el.textContent = 'آخر تعديل: ' + new Date(x.updated).toLocaleString('ar-SY-u-nu-latn', {dateStyle: 'medium', timeStyle: 'short'}) + (who ? ' · ' + who : '');
+}
+function armDelete(btn, run) {
+  btn.classList.remove('sure'); btn.textContent = 'حذف';
+  btn.onclick = async () => {
+    if (!btn.classList.contains('sure')) { btn.classList.add('sure'); btn.textContent = 'اضغط مجدداً لتأكيد الحذف'; return; }
+    btn.disabled = true; try { await run(); } catch (e) { toast('تعذّر الحذف'); } btn.disabled = false;
+  };
+}
+
+let curO = null;
+function editOrder(id) {
+  const x = id ? (D.orders || []).find(o => o.id === id) : null; if (id && !x) return;
+  curO = x;
+  $('oTitle').textContent = x ? `طلب ${x.no || ''}` : 'طلب جديد';
+  $('oPaste').hidden = !!x; $('oMsg').value = '';
+  opts($('oStatus'), OST, x ? x.status : 'new');
+  $('oName').value = x?.name || ''; $('oPhone').value = x?.phone || ''; $('oChan').value = x?.channel || 'واتساب';
+  $('oDue').value = x?.due || ''; $('oItems').value = itemsText(x?.items); $('oTotal').value = x?.total ?? '';
+  $('oPaid').value = x?.paid ?? ''; $('oGift').value = x?.gift || ''; $('oNotes').value = x?.notes || '';
+  showErr($('oErr'), ''); metaLine($('oMeta'), x);
+  const ph = (x?.phone || '').replace(/\D/g, '');
+  $('oWa').hidden = !ph; if (ph) $('oWa').href = 'https://wa.me/' + ph;
+  $('oDel').hidden = !x; if (x) armDelete($('oDel'), async () => { await db.doc('orders/' + x.id).delete(); $('oDlg').close(); toast('حُذف الطلب'); });
+  $('oDlg').showModal();
+}
+$('oParse').onclick = () => {
+  const r = parseOrderMsg($('oMsg').value);
+  if (!r.items.length && !r.name) { showErr($('oErr'), 'لم أتعرّف على الرسالة. يمكنك تعبئة الحقول يدوياً.'); return; }
+  showErr($('oErr'), '');
+  if (r.name) $('oName').value = r.name;
+  if (r.items.length) $('oItems').value = itemsText(r.items);
+  if (r.total) $('oTotal').value = r.total;
+  if (r.gift) $('oGift').value = r.gift;
+  $('oName').focus();
+};
+$('oItems').addEventListener('change', () => { if (!$('oTotal').value) { const t = parseItems($('oItems').value).reduce((s, i) => s + i.q * i.p, 0); if (t) $('oTotal').value = t; } });
+$('oForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const items = parseItems($('oItems').value);
+  const total = $('oTotal').value === '' ? items.reduce((s, i) => s + i.q * i.p, 0) : +$('oTotal').value;
+  const data = {name: $('oName').value.trim(), phone: $('oPhone').value.trim(), channel: $('oChan').value, status: $('oStatus').value, due: $('oDue').value,
+    items, total, paid: $('oPaid').value === '' ? 0 : +$('oPaid').value, gift: $('oGift').value.trim(), notes: $('oNotes').value.trim(), updated: Date.now(), by: myId};
+  if (!data.name) { showErr($('oErr'), 'اكتب اسم العميل.'); return; }
+  const btn = $('oSave'); btn.disabled = true;
+  try {
+    if (curO) await db.doc('orders/' + curO.id).update(data);
+    else { const max = (D.orders || []).reduce((m, o) => Math.max(m, +(String(o.no || '').replace(/\D/g, '')) || 1000), 1000); await db.collection('orders').add({...data, no: 'T-' + (max + 1), created: Date.now()}); }
+    $('oDlg').close(); toast('حُفظ الطلب');
+  } catch (err) { showErr($('oErr'), 'تعذّر الحفظ. تأكد أن لديك صلاحية «Contributor» أو أعلى، ثم حاول مجدداً.'); }
+  btn.disabled = false;
+});
+
+let curC = null;
+function editCorp(id) {
+  const x = id ? (D.corp || []).find(o => o.id === id) : null; if (id && !x) return;
+  curC = x;
+  $('cTitle').textContent = x ? x.org || 'طلب مؤسسة' : 'طلب مؤسسة جديد';
+  $('cPaste').hidden = !!x; $('cMsg').value = '';
+  opts($('cStage'), CST, x ? x.stage : 'quote');
+  $('cOrg').value = x?.org || ''; $('cContact').value = x?.contact || ''; $('cType').value = x?.type || 'دروع تكريمية';
+  $('cQty').value = x?.qty ?? ''; $('cDue').value = x?.due || ''; $('cPrice').value = x?.price ?? ''; $('cNotes').value = x?.notes || '';
+  showErr($('cErr'), ''); metaLine($('cMeta'), x);
+  $('cDel').hidden = !x; if (x) armDelete($('cDel'), async () => { await db.doc('corp/' + x.id).delete(); $('cDlg').close(); toast('حُذف الطلب'); });
+  $('cDlg').showModal();
+}
+$('cParse').onclick = () => {
+  const r = parseCorpMsg($('cMsg').value);
+  if (!r.org && !r.type) { showErr($('cErr'), 'لم أتعرّف على الرسالة. يمكنك تعبئة الحقول يدوياً.'); return; }
+  showErr($('cErr'), '');
+  if (r.org) $('cOrg').value = r.org;
+  if (r.type && [...$('cType').options].some(o => o.value === r.type)) $('cType').value = r.type;
+  if (r.qty) $('cQty').value = r.qty; if (r.due) $('cDue').value = r.due; if (r.notes) $('cNotes').value = r.notes;
+  $('cContact').focus();
+};
+$('cForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = {org: $('cOrg').value.trim(), contact: $('cContact').value.trim(), type: $('cType').value, qty: $('cQty').value === '' ? '' : +$('cQty').value,
+    due: $('cDue').value, stage: $('cStage').value, price: $('cPrice').value === '' ? '' : +$('cPrice').value, notes: $('cNotes').value.trim(), updated: Date.now(), by: myId};
+  if (!data.org) { showErr($('cErr'), 'اكتب اسم الجهة.'); return; }
+  try { if (curC) await db.doc('corp/' + curC.id).update(data); else await db.collection('corp').add({...data, created: Date.now()}); $('cDlg').close(); toast('حُفظ طلب المؤسسة'); }
+  catch (err) { showErr($('cErr'), 'تعذّر الحفظ. حاول مجدداً.'); }
+});
+
+let curP = null, upAsset = null, assets = null;
+const pThumb = () => { $('pThumb').innerHTML = pic({n: $('pName').value || 'منتج', c: $('pCat').value, img: $('pImgSel').value === '__asset' ? '' : $('pImgSel').value, asset: $('pImgSel').value === '__asset' ? upAsset : '', art: curP?.art}); };
+async function editProduct(id) {
+  if (!isAdmin) return;
+  const x = id ? (D.products || []).find(o => o.id === id) : null; if (id && !x) return;
+  curP = x; upAsset = x?.asset || null;
+  $('pTitle').textContent = x ? 'تعديل المنتج' : 'منتج جديد';
+  opts($('pCat'), PCATS, x?.c || 'mosaic');
+  const imgList = [...IMGS, ...(upAsset ? [['__asset', 'الصورة المرفوعة']] : [])];
+  opts($('pImgSel'), imgList, upAsset ? '__asset' : (x?.img || ''));
+  $('pName').value = x?.n || ''; $('pDesc').value = x?.d || ''; $('pPrice').value = x?.p ?? ''; $('pUnit').value = x?.unit || '';
+  $('pOrder').value = x?.order ?? ((D.products || []).reduce((m, p) => Math.max(m, p.order ?? 0), 0) + 1);
+  $('pActive').checked = x ? x.active !== false : true;
+  showErr($('pErr'), ''); pThumb();
+  $('pDel').hidden = !x; if (x) armDelete($('pDel'), async () => { await db.doc('products/' + x.id).delete(); $('pDlg').close(); toast('حُذف المنتج'); });
+  $('pDlg').showModal();
+  if (assets === null) { try { assets = await claude.use('assets'); } catch (e) { assets = false; } }
+  $('pUpWrap').hidden = !assets;
+}
+['pName', 'pCat', 'pImgSel'].forEach(i => $(i).addEventListener('change', pThumb));
+$('pUp').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !assets) return;
+  showErr($('pErr'), ''); $('pUpWrap').firstChild.textContent = 'جارٍ الرفع…';
+  try {
+    const r = await assets.upload(f); upAsset = r.id;
+    opts($('pImgSel'), [...IMGS, ['__asset', 'الصورة المرفوعة']], '__asset'); pThumb();
+  } catch (err) { showErr($('pErr'), err && err.message ? err.message : 'تعذّر رفع الصورة.'); }
+  $('pUpWrap').firstChild.textContent = 'رفع صورة';
+});
+$('pForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const sel = $('pImgSel').value;
+  const data = {n: $('pName').value.trim(), d: $('pDesc').value.trim(), c: $('pCat').value, p: +$('pPrice').value, active: $('pActive').checked, order: +$('pOrder').value || 0};
+  if ($('pUnit').value.trim()) data.unit = $('pUnit').value.trim();
+  if (sel === '__asset' && upAsset) data.asset = upAsset; else if (sel) data.img = sel;
+  if (curP?.art && !data.img && !data.asset) data.art = curP.art;
+  if (!data.n || !(data.p >= 0)) { showErr($('pErr'), 'اكتب اسم المنتج وسعره.'); return; }
+  try { if (curP) await db.doc('products/' + curP.id).set(data); else await db.collection('products').add(data); $('pDlg').close(); toast('حُفظ المنتج'); }
+  catch (err) { showErr($('pErr'), 'تعذّر الحفظ. تعديل المنتجات للمدير (Editor) فقط.'); }
+});
+
+const hv = $('heroVid');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
+}
+</script>
+
+</body>
+</html>
