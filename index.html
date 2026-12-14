@@ -801,7 +801,7 @@ function renderAdm() {
     pane.innerHTML = `<div class="set">
       <section><h3>رقم واتساب للطلبات</h3><p>تصل إليه رسائل الطلب وعروض الأسعار من الموقع. اكتبه بالصيغة الدولية، مثل 9639XXXXXXXX.</p>
         <div class="row"><input id="sWa" dir="ltr" inputmode="tel" value="${esc(WA_NUMBER)}" aria-label="رقم واتساب"><button class="btn olive mini" type="button" id="sWaSave">حفظ</button></div></section>
-      ${window.TAZKAR_SITE ? `<section><h3>الفريق</h3><p>المدير يعدّل المنتجات والأسعار والإعدادات. فريق الطلبات يتابع الطلبات وطلبات المؤسسات فقط. لإضافة عضو جديد: من لوحة Supabase ← Authentication ← Add user، ثم يظهر هنا تلقائياً كفريق طلبات.</p><div id="teamList"><p>جارٍ التحميل…</p></div></section>` : `<section><h3>من يدخل اللوحة؟</h3><p>تُدار الصلاحيات من زر المشاركة أعلى الصفحة:</p>
+      ${window.TAZKAR_SITE ? `<section><h3>الفريق</h3><p>المدير يعدّل المنتجات والأسعار والإعدادات. فريق الطلبات يتابع الطلبات وطلبات المؤسسات فقط. لإضافة عضو جديد: من لوحة Supabase ← Authentication ← Add user، ثم يظهر هنا «بانتظار الموافقة»، فتختار له دوره.</p><div id="teamList"><p>جارٍ التحميل…</p></div></section>` : `<section><h3>من يدخل اللوحة؟</h3><p>تُدار الصلاحيات من زر المشاركة أعلى الصفحة:</p>
         <ul><li><b>Editor</b> = مدير: يعدّل المنتجات والأسعار والإعدادات، ويتابع كل الطلبات.</li><li><b>Contributor</b> = فريق الطلبات: يضيف الطلبات وطلبات المؤسسات ويحرّكها بين المراحل، ولا يعدّل الأسعار.</li><li><b>Viewer</b> أو الرابط العام = الزبائن: يتصفحون الموقع فقط، ويطلبون عبر واتساب.</li></ul></section>`}</div>`;
     if (window.TAZKAR_SITE) renderTeam();
   }
@@ -810,7 +810,7 @@ function renderAdm() {
 async function renderTeam() {
   const box = $('teamList'); if (!box) return;
   const list = await TAZKAR_SITE.team();
-  box.innerHTML = list.map(m => `<div class="row" style="align-items:center"><span style="flex:1;font-size:14px" dir="ltr">${esc(m.email || '')}</span><select data-role="${esc(m.user_id)}" ${m.user_id === myId ? 'disabled' : ''} aria-label="الدور" style="width:auto"><option value="staff" ${m.role === 'staff' ? 'selected' : ''}>فريق الطلبات</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>مدير</option></select></div>`).join('') || '<p>لا أعضاء بعد.</p>';
+  box.innerHTML = list.map(m => `<div class="row" style="align-items:center"><span style="flex:1;font-size:14px" dir="ltr">${esc(m.email || '')}</span><select data-role="${esc(m.user_id)}" ${m.user_id === myId ? 'disabled' : ''} aria-label="الدور" style="width:auto"><option value="staff" ${m.role === 'staff' ? 'selected' : ''}>فريق الطلبات</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>مدير</option><option value="pending" ${m.role === 'pending' ? 'selected' : ''}>بانتظار الموافقة (بلا صلاحيات)</option></select></div>`).join('') || '<p>لا أعضاء بعد.</p>';
 }
 $('adm').addEventListener('change', async e => {
   const r = e.target.closest('[data-role]'); if (!r) return;
@@ -1022,7 +1022,7 @@ if (window.TAZKAR_SITE) {
     catch (err) { $('lgErr').textContent = 'البريد أو كلمة المرور غير صحيحة.'; $('lgErr').hidden = false; }
     b.disabled = false;
   });
-  TAZKAR_SITE.staff().then(s => { if (s) { $('loginLink').hidden = true; $('aOut').hidden = false; } });
+  TAZKAR_SITE.staff().then(s => { if (s) { $('loginLink').hidden = true; $('aOut').hidden = false; if (s.pending) toast('حسابك بانتظار موافقة المدير'); } });
   $('aOut').onclick = async () => { await TAZKAR_SITE.signOut(); location.hash = ''; location.reload(); };
   if (location.hash === '#login') $('loginLink').click();
 }

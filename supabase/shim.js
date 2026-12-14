@@ -52,13 +52,13 @@
     const {data: {session}} = await sb.auth.getSession();
     if (!session) return null;
     const {data} = await sb.from('staff').select('user_id,role,name,email').eq('user_id', session.user.id).maybeSingle();
-    return data ? {...data, uid: session.user.id} : null;
+    return data && data.role !== 'pending' ? {...data, uid: session.user.id} : (data ? {pending: true} : null);
   })());
 
   const user = {
     async isOwner() { const s = await staff(); return !!s && s.role === 'admin'; },
     async canEdit() { const s = await staff(); return !!s && s.role === 'admin'; },
-    async can() { return !!(await staff()); },
+    async can() { const s = await staff(); return !!s && !s.pending; },
     async id() { const s = await staff(); return s ? s.uid : null; },
     async me() { const s = await staff(); return {id: s ? s.uid : null, name: s ? (s.name || s.email || '') : '', email: s ? s.email : null}; },
     async profiles(ids) {
@@ -82,7 +82,7 @@
   window.claude = {
     async use(name) {
       if (name === 'db') return db;
-      if (name === 'user') return (await staff()) ? user : null;
+      if (name === 'user') { const s = await staff(); return s && !s.pending ? user : null; }
       if (name === 'assets') return (await user.canEdit()) ? assets : null;
       return null;
     }
