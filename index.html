@@ -485,7 +485,7 @@ const waLink = t => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 
-const CATS = [['all','الكل'],['mosaic','صدف وموزاييك'],['brass','نحاسيات'],['textile','بروكار وتطريز'],['pens','أقلام فاخرة'],['perfume','عطور الشام'],['shields','دروع تكريمية'],['patches','شارات العضد'],['box','صناديق المناسبات']];
+const CATS = [['all','الكل'],['mosaic','صدف وموزاييك'],['brass','نحاسيات'],['textile','بروكار وتطريز'],['pens','أقلام فاخرة'],['stationery','القرطاسية'],['perfume','عطور الشام'],['shields','دروع تكريمية'],['patches','شارات العضد'],['box','صناديق المناسبات']];
 const CRAFTS = [['inlay','تطعيم الصدف','قطع صدف صغيرة تُرصّ في خشب الجوز، قطعةً قطعة.'],['brass','الحفر على النحاس','نقش بالإزميل والمطرقة يبقى لمعانه سنوات.'],['brocade','البروكار الدمشقي','حرير يُنسج على النول بخيوط الذهب.'],['embroidery','التطريز الأغباني','غرزة بعد غرزة، حتى تكتمل الزهرة.']];
 const SAMPLE = [
  {id:1,c:'mosaic',n:'صندوق موزاييك دمشقي',d:'خشب جوز مطعّم بالصدف، 22×15 سم، مبطّن بالمخمل.',p:85,img:'box.jpg'},
@@ -520,6 +520,7 @@ let ALL = [...P, ...BOXL];
 // gold line illustrations for items without photos
 const G = 'var(--gold)', O = '#303D30';
 const ART = {
+ notebook:`<rect x="62" y="34" width="78" height="96" rx="6" fill="${O}"/><rect x="62" y="34" width="14" height="96" rx="4" fill="#24301f"/><rect x="88" y="58" width="40" height="22" rx="3" fill="none" stroke="${G}" stroke-width="1.5"/><path d="M146 40l8 -4v88l-8 4z" fill="${G}"/>`,
  pen:`<rect x="40" y="70" width="120" height="12" rx="6" fill="${O}"/><path d="M160 70l18 6-18 6z" fill="${G}"/><rect x="60" y="70" width="6" height="12" fill="${G}"/><path d="M48 66h40" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`,
  penset:`<rect x="60" y="40" width="80" height="80" rx="8" fill="#6b4a2e"/><rect x="66" y="46" width="68" height="68" rx="6" fill="none" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="30" y="74" width="140" height="10" rx="5" fill="${O}" transform="rotate(-20 100 79)"/><path d="M162 54l14 -2-10 10z" fill="${G}"/>`,
  qalam:`<path d="M60 120L140 30" stroke="#a98450" stroke-width="9" stroke-linecap="round"/><path d="M136 34l10-14 2 10z" fill="${O}"/><ellipse cx="145" cy="112" rx="22" ry="10" fill="${G}"/><rect x="128" y="94" width="34" height="18" rx="4" fill="${G}"/><path d="M40 128c20-10 40 6 64-4" stroke="#1C1812" stroke-width="4" fill="none" stroke-linecap="round"/>`,
@@ -623,7 +624,7 @@ const FAQ = [
 ];
 const WHO = [['family','أم أو أب'],['friend','صديق أو صديقة'],['work','زميل أو مدير'],['wedding','عروسان'],['grad','خرّيج'],['official','جهة أو ضيف رسمي']];
 const BUDGET = [['low','أقل من 30$',0,30],['mid','من 30 إلى 80$',30,80],['high','أكثر من 80$',80,1e9]];
-const FIT = {family:['mosaic','perfume','textile','box','brass'],friend:['perfume','textile','pens','box','mosaic'],work:['pens','brass','mosaic','box','shields'],wedding:['box','mosaic','perfume','textile','brass'],grad:['pens','box','brass','shields','mosaic'],official:['shields','mosaic','brass','pens','patches']};
+const FIT = {family:['mosaic','perfume','textile','box','brass'],friend:['perfume','textile','pens','stationery','box','mosaic'],work:['pens','stationery','brass','mosaic','box','shields'],wedding:['box','mosaic','perfume','textile','brass'],grad:['pens','stationery','box','brass','shields','mosaic'],official:['shields','mosaic','brass','pens','patches']};
 let flow = null;
 const msgs = $('msgs');
 const say = (html, who = 'b') => { const d = document.createElement('div'); d.className = 'm ' + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
